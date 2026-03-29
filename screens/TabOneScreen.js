@@ -472,7 +472,6 @@ export default function TabOneScreen({ route, navigation }) {
         {AppBar(value, badgeMetrics)}
         <Modal isOpen={showWelcome} onClose={dismissWelcome}>
           <Modal.Content maxWidth="92%">
-            <Modal.CloseButton />
             <Modal.Header>{value.admin ? "Admin Quick Start" : "Welcome to Crew Coin"}</Modal.Header>
             <Modal.Body>
               {value.admin ? (

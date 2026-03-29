@@ -1353,7 +1353,6 @@ export default function TabThreeScreen() {
             {/* {editModal(prizeData)} */}
             <Modal mx="auto" style={{ marginTop: '1%', width: "100%" }} isOpen={showModal} onClose={() => setShowModal(false)}>
               <Modal.Content style={{ marginTop: kbOffset }}>
-                <Modal.CloseButton />
                 <ScrollView>
                   <Modal.Header bg='muted.100'>{prizeData.title}</Modal.Header>
                   <Modal.Body>
