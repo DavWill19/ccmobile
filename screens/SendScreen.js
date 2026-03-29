@@ -9,7 +9,7 @@ import { Component, useContext, useEffect } from "react";
 import { UserContext } from "./UserContext";
 import React from "react";
 import * as SecureStore from 'expo-secure-store';
-import { set } from "react-native-reanimated";
+// removed stale reanimated import
 import * as expoImage from 'expo-image'; // Import expo-image
 import { apiUrl } from "../utils/apiClient";
 
