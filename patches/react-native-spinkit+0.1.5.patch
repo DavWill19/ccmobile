@@ -28,6 +28,19 @@ index 10b1982..f7425e0 100644
  }
  
  
+diff --git a/node_modules/react-native-spinkit/android/src/main/java/com/react/rnspinkit/RNSpinkit.java b/node_modules/react-native-spinkit/android/src/main/java/com/react/rnspinkit/RNSpinkit.java
+index d99defa..5c6a1b0 100644
+--- a/node_modules/react-native-spinkit/android/src/main/java/com/react/rnspinkit/RNSpinkit.java
++++ b/node_modules/react-native-spinkit/android/src/main/java/com/react/rnspinkit/RNSpinkit.java
+@@ -2,7 +2,7 @@ package com.react.rnspinkit;
+ 
+ 
+ import android.graphics.Color;
+-import android.support.annotation.Nullable;
++import androidx.annotation.Nullable;
+ import android.util.Log;
+ import android.view.View;
+ import android.view.ViewGroup;
 diff --git a/node_modules/react-native-spinkit/android/src/main/java/com/react/rnspinkit/RNSpinkitPackage.java b/node_modules/react-native-spinkit/android/src/main/java/com/react/rnspinkit/RNSpinkitPackage.java
 index e5b9d71..0b958d8 100644
 --- a/node_modules/react-native-spinkit/android/src/main/java/com/react/rnspinkit/RNSpinkitPackage.java
