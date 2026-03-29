@@ -215,7 +215,20 @@ export const Signup = () => {
 
 
 
+function toTitleSafe(value) {
+    if (!value || typeof value !== 'string') return '';
+    const trimmed = value.trim();
+    if (!trimmed) return '';
+    return trimmed[0].toUpperCase() + trimmed.substring(1);
+}
+
 function handleSubmit(formData, navigation, setUser, setValue, setIsLoading) {
+    const requiredMissing = !formData?.firstname || !formData?.lastname || !formData?.username || !formData?.password || !formData?.phone || !formData?.portalId;
+    if (requiredMissing) {
+        Alert.alert("Missing info", "Please fill out all required fields.");
+        return;
+    }
+
     setIsLoading(true)
     fetch(apiUrl("/crewuser/signup"), {
         method: "POST",
@@ -225,8 +238,8 @@ function handleSubmit(formData, navigation, setUser, setValue, setIsLoading) {
         body: JSON.stringify({
             "username": formData.username,
             "password": formData.password,
-            "firstname": formData.firstname[0].toUpperCase() + formData.firstname.substring(1),
-            "lastname": formData.lastname[0].toUpperCase() + formData.lastname.substring(1),
+            "firstname": toTitleSafe(formData.firstname),
+            "lastname": toTitleSafe(formData.lastname),
             "phone": formData.phone,
             "portalId": formData.portalId,
             "pushToken": formData.pushToken
