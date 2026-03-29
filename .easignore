@@ -1,0 +1,51 @@
+# Keep EAS upload lean (similar to .gitignore + build artifacts)
+
+# dependencies / caches
+node_modules/
+.npm/
+.yarn/
+.pnp.*
+
+# expo / metro
+.expo/
+.expo-shared/
+.expo-export/
+.expo-export-check/
+
+# vcs / editor
+.git/
+.github/
+.vscode/
+.idea/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env.local
+.env.*.local
+
+# android local/build artifacts
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/.cxx/
+
+# iOS artifacts (if present)
+ios/build/
+ios/Pods/
+
+# misc local artifacts
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# docs / helper outputs not needed for cloud build
+RELEASE_PREP_PLAYSTORE.md
+ncr-220-output/
+ncr-output/

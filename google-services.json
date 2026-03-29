@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "842902059187",
+    "project_id": "crewcoin-3d719",
+    "storage_bucket": "crewcoin-3d719.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:842902059187:android:1d59711fcef80301a798c6",
+        "android_client_info": {
+          "package_name": "com.crewcoin.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoucHEsAepLzEVK2HvcDgQMMy3DIVrzwQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:842902059187:android:74046a78273b9684a798c6",
+        "android_client_info": {
+          "package_name": "com.davwill19.crewcoin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoucHEsAepLzEVK2HvcDgQMMy3DIVrzwQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:842902059187:android:3779b0202afb7072a798c6",
+        "android_client_info": {
+          "package_name": "com.davwilliams.crewcoinapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoucHEsAepLzEVK2HvcDgQMMy3DIVrzwQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
