@@ -87,23 +87,23 @@ export const Signup = () => {
                     <VStack space={3} mt="5">
                         <FormControl>
                             <FormControl.Label>First Name</FormControl.Label>
-                            <TextInput style={styles.border} placeholder="First Name" onChangeText={(value) => setData({ ...formData, firstname: value })} />
+                            <TextInput style={styles.border} placeholder="First Name" onChangeText={(value) => setData((prev) => ({ ...prev, firstname: value }))} />
                         </FormControl>
                         <FormControl>
                             <FormControl.Label>Last Name</FormControl.Label>
-                            <TextInput style={styles.border} placeholder="Last Name" onChangeText={(value) => setData({ ...formData, lastname: value })} />
+                            <TextInput style={styles.border} placeholder="Last Name" onChangeText={(value) => setData((prev) => ({ ...prev, lastname: value }))} />
                         </FormControl>
                         <FormControl>
                             <FormControl.Label>Email ID</FormControl.Label>
-                            <TextInput style={styles.border} placeholder="Email" onChangeText={(value) => setData({ ...formData, username: value.toLowerCase() })} />
+                            <TextInput style={styles.border} placeholder="Email" onChangeText={(value) => setData((prev) => ({ ...prev, username: value.toLowerCase() }))} />
                         </FormControl>
                         <FormControl>
                             <FormControl.Label>Password</FormControl.Label>
-                            <TextInput style={styles.border} placeholder="Password" type={passwordType} onChangeText={(value) => setData({ ...formData, password: value })} />
+                            <TextInput style={styles.border} placeholder="Password" secureTextEntry={passwordType === "password"} onChangeText={(value) => setData((prev) => ({ ...prev, password: value }))} />
                         </FormControl>
                         <FormControl>
                             <FormControl.Label>Confirm Password</FormControl.Label>
-                            <TextInput style={styles.border} placeholder="Confirm Password" type={passwordType} onChangeText={(value) => setData({ ...formData, confirmpassword: value })} />
+                            <TextInput style={styles.border} placeholder="Confirm Password" secureTextEntry={passwordType === "password"} onChangeText={(value) => setData((prev) => ({ ...prev, confirmpassword: value }))} />
                         </FormControl>
                         <Button mt="-2" mb="-5"  mx="auto"
                             onPress={() => {
@@ -127,11 +127,11 @@ export const Signup = () => {
                         </Button>
                         <FormControl>
                             <FormControl.Label>Phone</FormControl.Label>
-                            <TextInput style={styles.border} placeholder="Phone" onChangeText={(value) => setData({ ...formData, phone: value })} />
+                            <TextInput style={styles.border} placeholder="Phone" onChangeText={(value) => setData((prev) => ({ ...prev, phone: value }))} />
                         </FormControl>
                         <FormControl>
                             <FormControl.Label>Portal ID</FormControl.Label>
-                            <TextInput style={styles.border} maxLength={8} placeholder="Portal ID" onChangeText={(value) => setData({ ...formData, portalId: value.toUpperCase() })} />
+                            <TextInput style={styles.border} maxLength={8} placeholder="Portal ID" onChangeText={(value) => setData((prev) => ({ ...prev, portalId: value.toUpperCase() }))} />
                         </FormControl>
                         <Button mt="2" colorScheme="yellow"
                             onPress={() => {
@@ -347,6 +347,8 @@ const styles = StyleSheet.create({
         marginRight: 5,
       }  
 });
+
+
 
 
 
