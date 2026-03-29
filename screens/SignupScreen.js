@@ -223,7 +223,13 @@ function toTitleSafe(value) {
 }
 
 function handleSubmit(formData, navigation, setUser, setValue, setIsLoading) {
-    const requiredMissing = !formData?.firstname || !formData?.lastname || !formData?.username || !formData?.password || !formData?.phone || !formData?.portalId;
+    const firstname = (formData?.firstname || '').trim();
+    const lastname = (formData?.lastname || '').trim();
+    const username = (formData?.username || '').trim();
+    const password = formData?.password || '';
+    const portalId = (formData?.portalId || '').trim();
+
+    const requiredMissing = !firstname || !lastname || !username || !password || !portalId;
     if (requiredMissing) {
         Alert.alert("Missing info", "Please fill out all required fields.");
         return;
@@ -236,12 +242,12 @@ function handleSubmit(formData, navigation, setUser, setValue, setIsLoading) {
             authorization: "jwt",            Accept: "application/json, text/html, */*",
             "Content-Type": "application/json",        },
         body: JSON.stringify({
-            "username": formData.username,
-            "password": formData.password,
-            "firstname": toTitleSafe(formData.firstname),
-            "lastname": toTitleSafe(formData.lastname),
+            "username": username,
+            "password": password,
+            "firstname": toTitleSafe(firstname),
+            "lastname": toTitleSafe(lastname),
             "phone": formData.phone,
-            "portalId": formData.portalId,
+            "portalId": portalId,
             "pushToken": formData.pushToken
 
         }),
