@@ -838,7 +838,6 @@ function Example(value, setValue) {
 
                     <Modal isOpen={showSelfCoinModal} onClose={() => setShowSelfCoinModal(false)}>
                         <Modal.Content>
-                            <Modal.CloseButton />
                             <Modal.Header>Add Coins to My Account</Modal.Header>
                             <Modal.Body>
                                 <TextInput
@@ -859,7 +858,6 @@ function Example(value, setValue) {
 
                     <Modal isOpen={showSelfBudgetModal} onClose={() => setShowSelfBudgetModal(false)}>
                         <Modal.Content>
-                            <Modal.CloseButton />
                             <Modal.Header>Set My Budget</Modal.Header>
                             <Modal.Body>
                                 <TextInput
@@ -897,7 +895,6 @@ function Example(value, setValue) {
                 <Center>
                     <Modal isOpen={showPasswordModal} onClose={() => setShowPasswordModal(false)}>
                         <Modal.Content>
-                            <Modal.CloseButton />
                             <Modal.Header>Change Password</Modal.Header>
                             <Modal.Body>
                                 {passwordForm()}
