@@ -63,7 +63,7 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "eject": "expo eject",
-    "postinstall": "patch-package"
+    "postinstall": "node scripts/fix-native-base-icons.js && patch-package"
   },
   "overrides": {
     "strip-ansi": "6.0.1",
