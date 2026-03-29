@@ -13,7 +13,7 @@ import {
     NativeBaseProvider,
 } from "native-base"
 import { useNavigation } from '@react-navigation/native';
-import { StyleSheet, Image, Alert, ScrollView, KeyboardAvoidingView, Platform, TextInput } from "react-native";
+import { StyleSheet, Image, Alert, ScrollView, KeyboardAvoidingView, Platform, TextInput, Keyboard } from "react-native";
 import { useContext, useEffect } from "react";
 import { UserContext } from "./UserContext";
 // import * as Permissions from "expo-permissions"
@@ -71,7 +71,11 @@ export const Signup = () => {
 
                 {Spinner()}
                 <Image style={styles.title} source={require('../assets/images/crewcoinlogo.png')} />
-                <ScrollView>
+                <ScrollView
+                    keyboardShouldPersistTaps="handled"
+                    keyboardDismissMode="on-drag"
+                    contentContainerStyle={{ paddingBottom: 40 }}
+                >
                     <Heading
                         color="amber.600"
                         fontWeight="medium"
@@ -131,6 +135,7 @@ export const Signup = () => {
                         </FormControl>
                         <Button mt="2" colorScheme="yellow"
                             onPress={() => {
+                                Keyboard.dismiss();
                                 if (formData.password === formData.confirmpassword && formData.password.length > 7 && /^(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{6,16}$/.test(formData.password)) {
 
                                     if (/.+@.+\.[A-Za-z]+$/.test(formData.username)) {
@@ -229,9 +234,15 @@ function handleSubmit(formData, navigation, setUser, setValue, setIsLoading) {
     const password = formData?.password || '';
     const portalId = (formData?.portalId || '').trim();
 
-    const requiredMissing = !firstname || !lastname || !username || !password || !portalId;
-    if (requiredMissing) {
-        Alert.alert("Missing info", "Please fill out all required fields.");
+    const missingFields = [];
+    if (!firstname) missingFields.push('First Name');
+    if (!lastname) missingFields.push('Last Name');
+    if (!username) missingFields.push('Email');
+    if (!password) missingFields.push('Password');
+    if (!portalId) missingFields.push('Portal ID');
+
+    if (missingFields.length > 0) {
+        Alert.alert("Missing info", `Please fill out: ${missingFields.join(', ')}`);
         return;
     }
 
