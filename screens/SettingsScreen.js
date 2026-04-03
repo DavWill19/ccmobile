@@ -763,6 +763,17 @@ function Example(value, setValue) {
                             <Button flex={1} bg="yellow.500" borderRadius="10" onPress={showGettingStartedAgain}>Getting Started</Button>
                             <Button flex={1} colorScheme="danger" borderRadius="10" onPress={() => { askDeleteUser(value) }}>Delete Account</Button>
                         </HStack>
+
+                        {value.admin ? (
+                            <Button
+                                mt="2"
+                                bg="indigo.600"
+                                borderRadius="10"
+                                onPress={() => Linking.openURL('https://crewcoin.app/#/login')}
+                            >
+                                Analytics Dashboard
+                            </Button>
+                        ) : null}
                     </Box>
 
                     {value.admin ? (
