@@ -1,4 +1,4 @@
-import { StyleSheet, View, ImageBackground, TouchableOpacity, Alert, FlatList, RefreshControl, TextInput, ScrollView } from "react-native";
+import { StyleSheet, View, ImageBackground, TouchableOpacity, Alert, FlatList, RefreshControl, TextInput, ScrollView, Image as RNImage } from "react-native";
 import { NativeBaseProvider, PresenceTransition, Image, Button, Input, Center, Text, Box, Heading, Header, Divider, Stack, HStack, VStack, AspectRatio, Spacer, Badge, Modal } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import posts from './sample2';
@@ -1020,8 +1020,7 @@ export default function TabTwoScreen() {
                 style={{ backgroundColor: 'black' }}
                 contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}
               >
-                <Image
-                  alt="announcement-full"
+                <RNImage
                   source={{ uri: fullImageUri }}
                   style={{ width: '100%', height: 560, resizeMode: 'contain' }}
                 />
