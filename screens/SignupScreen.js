@@ -310,10 +310,12 @@ export default function SignupScreen() {
       }
     return (
         <NativeBaseProvider>
-            <AppBar />
-            <Center flex={1} px="3" backgroundColor="#fff">
-                <Signup />
-            </Center>
+        <AppBar />
+            <ScrollView backgroundColor="#fff">
+                <Center flex={1} px="3">
+                    <Signup />
+                </Center>
+            </ScrollView>
         </NativeBaseProvider>
     )
 }
