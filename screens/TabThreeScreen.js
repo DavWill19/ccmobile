@@ -1455,7 +1455,7 @@ function CardBalance() {
   return (
 
     <>
-      <VStack borderColor="amber.400" borderWidth="1" bg='amber.300' px="3" py="2" alignItems='center'>
+      <VStack borderColor="amber.400" borderWidth="1" bg='amber.300' px="3" pt="1.5" pb="1" alignItems='center'>
         <Center>
           <HStack alignItems="center" space={1}>
             <Text style={styles.balanceLabel}>COIN BALANCE:</Text>
