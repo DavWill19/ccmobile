@@ -763,7 +763,7 @@ export default function TabThreeScreen() {
           >
             <Center>
               {/* yellow dot */}
-              <Ionicons name="chatbox-ellipses" color="#ffffff" size={20} style={newRequest() > 0 ? { display: "flex", top: 3, right: 69, position: "absolute", zIndex: 999 } : { display: "none" }} />
+              <Ionicons name="chatbox-ellipses" color="#FF5733" size={20} style={newRequest() > 0 ? { display: "flex", top: 3, right: 69, position: "absolute", zIndex: 999 } : { display: "none" }} />
               <Button width="98%" backgroundColor="amber.500" shadow={3} onPress={() => { setShowModal2(true); viewedRequest(); }}>
                 View My Store Item Requests
               </Button>
@@ -1444,19 +1444,23 @@ function CardBalance() {
 
   function superUser(user, balance) {
     if (user.superUser) {
-      return '∞';
+      return (
+        <Ionicons name="infinite" color="black" size={45} style={{ marginTop: 5, right: 256, position: "relative" }} />
+
+      )
+    } else {
+      return balance
     }
-    return `${balance}`;
   }
   return (
 
     <>
       <VStack borderColor="amber.400" borderWidth="1" bg='amber.300' px="3" py="2" alignItems='center'>
         <Center>
-          <View>
-            <Image style={styles.balanceCardImage} source={require('../assets/images/crewcoincredit.png')} />
-            <Text style={styles.balanceOverlayValue}>{superUser(value, value.balance)}</Text>
-          </View>
+          <HStack alignItems="center" space={1}>
+            <Text style={styles.balanceLabel}>COIN BALANCE:</Text>
+            <Text style={styles.balanceValue}>{superUser(value, value.balance)}</Text>
+          </HStack>
         </Center>
       </VStack>
     </>
@@ -1502,19 +1506,6 @@ const styles = StyleSheet.create({
     lineHeight: 38,
     marginLeft: -8,
     fontFamily: Platform.OS === 'android' ? 'sans-serif-condensed' : 'System',
-  },
-  balanceCardImage: {
-    width: 210,
-    height: 125,
-    resizeMode: 'contain',
-  },
-  balanceOverlayValue: {
-    position: 'absolute',
-    right: 16,
-    bottom: 16,
-    color: '#111',
-    fontSize: 28,
-    fontWeight: '800',
   },
   coin: {
     width: 200,
