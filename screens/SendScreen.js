@@ -1,4 +1,4 @@
-import { StyleSheet, ImageBackground, View, Alert, TouchableOpacity, KeyboardAvoidingView, TextInput, Platform, Keyboard } from "react-native";
+import { StyleSheet, ImageBackground, Image, View, Alert, TouchableOpacity, KeyboardAvoidingView, TextInput, Platform, Keyboard } from "react-native";
 import { NativeBaseProvider, Box, Container, Heading, Divider, AspectRatio, Stack, HStack, Text, Icon, VStack, Center, StatusBar, Button, Input } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import { FlatList, ScrollView } from "react-native-gesture-handler";
@@ -556,22 +556,19 @@ function CardBalance() {
 
     function superUser(user, balance) {
         if (user.superUser) {
-            return (
-                <Ionicons name="infinite" color="#ffcc00" size={55} style={{ top: 1, right: 256, position: "absolute" }} />
-
-            )
-        } else {
-            return balance
+            return '∞';
         }
+        return `${balance}`;
     }
+
     return (
         <>
             <VStack borderColor="gray.300" borderWidth="1" bg='amber.300' px="3" py="2" mb="2" alignItems='center'>
                 <Center>
-                    <HStack alignItems="center" space={1}>
-                        <Text style={styles.balanceLabel}>COIN BALANCE:</Text>
-                        <Text style={styles.balanceValue}>{superUser(value, value.balance)}</Text>
-                    </HStack>
+                    <View>
+                        <Image style={styles.balanceCardImage} source={require('../assets/images/crewcoincredit.png')} />
+                        <Text style={styles.balanceOverlayValue}>{superUser(value, value.balance)}</Text>
+                    </View>
                 </Center>
             </VStack>
         </>
@@ -620,6 +617,19 @@ const styles = StyleSheet.create({
         lineHeight: 38,
         marginLeft: -8,
         fontFamily: Platform.OS === 'android' ? 'sans-serif-condensed' : 'System',
+    },
+    balanceCardImage: {
+        width: 210,
+        height: 125,
+        resizeMode: 'contain',
+    },
+    balanceOverlayValue: {
+        position: 'absolute',
+        right: 16,
+        bottom: 16,
+        color: '#111',
+        fontSize: 28,
+        fontWeight: '800',
     },
     coin: {
         width: 200,
