@@ -575,22 +575,22 @@ export default function TabOneScreen({ route, navigation }) {
 
                 <Stack
                   borderColor="#b2c2d1"
-                  width={"92%"}
+                  width={"90%"}
                   borderWidth={1}
-                  style={{ borderRadius: 18, backgroundColor: 'rgba(255,255,255, 0.94)' }}
-                  px={3}
-                  py={3}
+                  style={{ borderRadius: 16, backgroundColor: 'rgba(255,255,255, 0.94)' }}
+                  px={2}
+                  py={2}
                   mt={4}
                   shadow={9}
                 >
-                  <Heading size="sm" color="coolGray.700" mb="2">Quick Actions</Heading>
+                  <Heading size="xs" color="coolGray.700" mb="1">Quick Actions</Heading>
 
                   <TouchableOpacity onPress={() => { navigation.navigate('Send') }}>
                     <Box style={styles.quickActionPrimary}>
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
-                          <Heading size="md" color="coolGray.800">Reward Crew</Heading>
-                          <Text fontSize="xs" color="coolGray.600">Send Crew Coins to recognize great work</Text>
+                          <Heading size="sm" color="coolGray.800">Reward Crew</Heading>
+                          <Text fontSize="2xs" color="coolGray.600">Send Crew Coins</Text>
                         </VStack>
                         <Text fontSize="xl">→</Text>
                       </HStack>
@@ -601,8 +601,8 @@ export default function TabOneScreen({ route, navigation }) {
                     <Box style={styles.quickActionPrimaryAlt}>
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
-                          <Heading size="md" color="coolGray.800">Give Props</Heading>
-                          <Text fontSize="xs" color="coolGray.600">Recognize a teammate with a quick shoutout</Text>
+                          <Heading size="sm" color="coolGray.800">Give Props</Heading>
+                          <Text fontSize="2xs" color="coolGray.600">Send a quick shoutout</Text>
                         </VStack>
                         <Text fontSize="xl">→</Text>
                       </HStack>
@@ -903,28 +903,28 @@ const styles = StyleSheet.create({
     backgroundColor: '#eef6ff',
     borderWidth: 1,
     borderColor: '#cfe3ff',
-    borderRadius: 14,
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    marginBottom: 10,
+    borderRadius: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    marginBottom: 6,
   },
   quickActionPrimaryAlt: {
     backgroundColor: '#eefbf5',
     borderWidth: 1,
     borderColor: '#cdeedb',
-    borderRadius: 14,
-    paddingVertical: 12,
-    paddingHorizontal: 12,
+    borderRadius: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
     marginBottom: 2,
   },
   quickActionMini: {
     backgroundColor: '#ffffff',
     borderWidth: 1,
     borderColor: '#e5e7eb',
-    borderRadius: 12,
-    paddingVertical: 10,
-    paddingHorizontal: 10,
-    minHeight: 72,
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 8,
+    minHeight: 62,
     justifyContent: 'center',
     alignItems: 'center',
     position: 'relative',
