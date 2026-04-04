@@ -768,7 +768,7 @@ function Example(value, setValue) {
                         </Heading>
                         <TouchableOpacity onPress={() => setShowPropsModal(true)}>
                             <Badge colorScheme={propsTier.colorScheme} rounded="full" px="2.5" py="1">
-                                <Text fontSize="xs" fontWeight="700">{propsTier.emoji} {propsTier.label}</Text>
+                                <Text fontSize="xs" fontWeight="700">{propsTier.emoji}</Text>
                             </Badge>
                         </TouchableOpacity>
                     </HStack>
@@ -957,7 +957,7 @@ function Example(value, setValue) {
                                     <HStack justifyContent="space-between" alignItems="center">
                                         <Text color="coolGray.600">Current Tier</Text>
                                         <Badge colorScheme={propsTier.colorScheme} rounded="full" px="2.5" py="1">
-                                            <Text fontSize="xs" fontWeight="700">{propsTier.emoji} {propsTier.label}</Text>
+                                            <Text fontSize="xs" fontWeight="700">{propsTier.emoji}</Text>
                                         </Badge>
                                     </HStack>
                                     {propsTier.nextAt ? (
