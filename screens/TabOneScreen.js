@@ -94,6 +94,8 @@ function buildBadgeSummary(user, metrics = {}) {
       unlocked: announcements7DayAvg >= (1 / 7),
       progress: getBadgeProgress(announcements7DayCount, 1),
       progressLabel: announcements7DayCount >= 1 ? `Active (${announcements7DayAvg.toFixed(2)}/day, 7d)` : 'Post 1 announcement in 7d',
+      info: 'Announcements keep your team informed and aligned on priorities.',
+      impact: 'Frequent updates reduce confusion and increase daily motivation.',
     },
     {
       key: 'storeBuilder',
@@ -102,6 +104,8 @@ function buildBadgeSummary(user, metrics = {}) {
       unlocked: storeItemsRecentCount >= 1,
       progress: getBadgeProgress(storeItemsRecentCount, 1),
       progressLabel: storeItemsRecentCount >= 1 ? 'Active (30d)' : 'Add 1 store item in 30d',
+      info: 'A fresh reward store gives crew something meaningful to work toward.',
+      impact: 'More reward variety improves engagement and repeat app usage.',
     },
     {
       key: 'challengeCreator',
@@ -110,6 +114,8 @@ function buildBadgeSummary(user, metrics = {}) {
       unlocked: challenges7DayAvg >= (1 / 7),
       progress: getBadgeProgress(challenges7DayCount, 1),
       progressLabel: challenges7DayCount >= 1 ? `Active (${challenges7DayAvg.toFixed(2)}/day, 7d)` : 'Add 1 challenge in 7d',
+      info: 'Challenges define what good performance looks like for the team.',
+      impact: 'Regular challenges create momentum and reinforce desired behaviors.',
     },
     {
       key: 'crewSponsor',
@@ -118,6 +124,8 @@ function buildBadgeSummary(user, metrics = {}) {
       unlocked: sentToCrew7DayCount >= 1,
       progress: getBadgeProgress(sentToCrew7DayCount, 1),
       progressLabel: sentToCrew7DayCount >= 1 ? 'Sent to crew (7d)' : 'Send to 1 crew (7d)',
+      info: 'Sending coins is immediate recognition for effort and results.',
+      impact: 'Timely recognition boosts morale and encourages repeat performance.',
     },
     {
       key: 'consistentAdmin',
@@ -126,6 +134,8 @@ function buildBadgeSummary(user, metrics = {}) {
       unlocked: activeDaysRecent >= 7,
       progress: getBadgeProgress(activeDaysRecent, 7),
       progressLabel: `${Math.min(activeDaysRecent, 7)}/7 active days (30d)`,
+      info: 'Consistency builds trust—small daily actions matter more than occasional big pushes.',
+      impact: 'Steady admin activity keeps crew participation from dropping off.',
     },
   ];
 
@@ -137,6 +147,8 @@ function buildBadgeSummary(user, metrics = {}) {
       unlocked: earnedCoins >= 100,
       progress: getBadgeProgress(earnedCoins, 100),
       progressLabel: `${Math.min(earnedCoins, 100)}/100 coins earned`,
+      info: 'This tracks early momentum and participation in the incentive program.',
+      impact: 'Early wins build confidence and increase long-term engagement.',
     },
     {
       key: 'coin500',
@@ -145,6 +157,8 @@ function buildBadgeSummary(user, metrics = {}) {
       unlocked: earnedCoins >= 500,
       progress: getBadgeProgress(earnedCoins, 500),
       progressLabel: `${Math.min(earnedCoins, 500)}/500 coins earned`,
+      info: 'This shows sustained high engagement over time.',
+      impact: 'Long-term participation is a strong signal of a healthy motivation loop.',
     },
     {
       key: 'active7',
@@ -153,6 +167,8 @@ function buildBadgeSummary(user, metrics = {}) {
       unlocked: activeDays >= 7,
       progress: getBadgeProgress(activeDays, 7),
       progressLabel: `${Math.min(activeDays, 7)}/7 active days`,
+      info: 'Consistency means showing up and participating regularly.',
+      impact: 'Habitual engagement increases team reliability and performance.',
     },
     {
       key: 'redeemer',
@@ -161,6 +177,8 @@ function buildBadgeSummary(user, metrics = {}) {
       unlocked: purchases >= 1,
       progress: getBadgeProgress(purchases, 1),
       progressLabel: purchases >= 1 ? 'Unlocked' : '0/1 redemptions',
+      info: 'Redeeming rewards closes the loop between effort and tangible recognition.',
+      impact: 'Visible redemptions prove the system works and motivate the whole team.',
     },
   ];
 
@@ -190,6 +208,8 @@ export default function TabOneScreen({ route, navigation }) {
   const { value, setValue } = useContext(UserContext);
   const [refreshing, setRefreshing] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
+  const [showBadgeModal, setShowBadgeModal] = useState(false);
+  const [selectedBadge, setSelectedBadge] = useState(null);
   const [badgeMetrics, setBadgeMetrics] = useState({
     announcementsCount: 0,
     storeItemsCount: 0,
@@ -529,6 +549,30 @@ export default function TabOneScreen({ route, navigation }) {
             </Modal.Footer>
           </Modal.Content>
         </Modal>
+
+        <Modal isOpen={showBadgeModal} onClose={() => setShowBadgeModal(false)}>
+          <Modal.Content maxWidth="92%">
+            <Modal.Header>{selectedBadge?.title || 'Badge Details'}</Modal.Header>
+            <Modal.Body>
+              <VStack space={3}>
+                <HStack alignItems="center" space={2}>
+                  <Ionicons name={selectedBadge?.icon || 'ribbon-outline'} size={20} color="#d97706" />
+                  <Text bold>{selectedBadge?.unlocked ? 'Unlocked' : 'In Progress'}</Text>
+                </HStack>
+                <Text>{selectedBadge?.info || 'This badge reflects consistent engagement in Crew Coin.'}</Text>
+                <Text color="coolGray.700">
+                  <Text bold>Why it matters: </Text>
+                  {selectedBadge?.impact || 'Regular engagement helps build team motivation, trust, and performance over time.'}
+                </Text>
+                <Text color="coolGray.600">Progress: {selectedBadge?.progressLabel || 'Keep going to unlock this badge.'}</Text>
+                <Text color="coolGray.500" fontSize="xs">Tip: Encourage your team to complete these regularly for stronger long-term engagement.</Text>
+              </VStack>
+            </Modal.Body>
+            <Modal.Footer>
+              <Button onPress={() => setShowBadgeModal(false)}>Close</Button>
+            </Modal.Footer>
+          </Modal.Content>
+        </Modal>
         <Divider />
         <ImageBackground style={styles.image} alt="bg" source={require('../assets/images/bgblue.png')} resizeMode="cover" >
           <ScrollView
@@ -686,25 +730,33 @@ export default function TabOneScreen({ route, navigation }) {
                     {badgeRows.map((row, rowIndex) => (
                       <HStack key={`badge-row-${rowIndex}`} justifyContent="space-between" alignItems="stretch">
                         {row.map((badge) => (
-                          <Box
+                          <TouchableOpacity
                             key={badge.key}
-                            borderWidth={1}
-                            borderColor={badge.unlocked ? 'amber.400' : 'coolGray.300'}
-                            bg={badge.unlocked ? 'amber.50' : 'coolGray.100'}
-                            rounded="lg"
-                            px="2"
-                            py="2"
-                            width="49%"
+                            style={{ width: '49%' }}
+                            onPress={() => {
+                              setSelectedBadge(badge);
+                              setShowBadgeModal(true);
+                            }}
                           >
-                            <HStack alignItems="center" space={2}>
-                              <Ionicons name={badge.icon} size={16} color={badge.unlocked ? '#d97706' : '#6b7280'} />
-                              <Text flexShrink={1} fontSize="xs" fontWeight="700" color="coolGray.800">{badge.title}</Text>
-                            </HStack>
-                            <Text fontSize="10" color="coolGray.600" mt="1">{badge.progressLabel}</Text>
-                            <Box mt="1" h="1.5" bg="coolGray.200" rounded="full" overflow="hidden">
-                              <Box h="1.5" w={`${badge.progress}%`} bg={badge.unlocked ? 'amber.400' : 'coolGray.400'} />
+                            <Box
+                              borderWidth={1}
+                              borderColor={badge.unlocked ? 'amber.400' : 'coolGray.300'}
+                              bg={badge.unlocked ? 'amber.50' : 'coolGray.100'}
+                              rounded="lg"
+                              px="2"
+                              py="2"
+                              width="100%"
+                            >
+                              <HStack alignItems="center" space={2}>
+                                <Ionicons name={badge.icon} size={16} color={badge.unlocked ? '#d97706' : '#6b7280'} />
+                                <Text flexShrink={1} fontSize="xs" fontWeight="700" color="coolGray.800">{badge.title}</Text>
+                              </HStack>
+                              <Text fontSize="10" color="coolGray.600" mt="1">{badge.progressLabel}</Text>
+                              <Box mt="1" h="1.5" bg="coolGray.200" rounded="full" overflow="hidden">
+                                <Box h="1.5" w={`${badge.progress}%`} bg={badge.unlocked ? 'amber.400' : 'coolGray.400'} />
+                              </Box>
                             </Box>
-                          </Box>
+                          </TouchableOpacity>
                         ))}
                         {row.length === 1 ? <Box width="49%" /> : null}
                       </HStack>
