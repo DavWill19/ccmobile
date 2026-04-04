@@ -608,7 +608,7 @@ export default function TabOneScreen({ route, navigation }) {
                     </Box>
                     <TouchableOpacity onPress={() => { navigation.navigate('Send') }}>
                       <HStack px="4" space={2} >
-                        <Ionicons name="arrow-redo-circle-outline" size={28} color="#292A2A" />
+                        <Text fontSize="2xl">🪙</Text>
                         <Heading color="#292A2A" size="lg" mx="auto" my="auto">
                           Send Crew Coins
                         </Heading>
@@ -668,7 +668,7 @@ export default function TabOneScreen({ route, navigation }) {
                     </Box>
                     <TouchableOpacity onPress={() => { navigation.navigate('History') }}>
                       <HStack px="4" space={2}>
-                        <Ionicons name="list" size={28} color="#292A2A" />
+                        <Text fontSize="2xl">📜</Text>
                         <Heading color="#292A2A" size="lg" mx="auto" my="auto">
                           My Transactions
                         </Heading>
@@ -699,7 +699,7 @@ export default function TabOneScreen({ route, navigation }) {
                     </Box>
                     <TouchableOpacity onPress={() => { navigation.navigate('Purchases') }}>
                       <HStack space={2} px="4">
-                        <Ionicons name="cart-outline" size={28} color="#292A2A" />
+                        <Text fontSize="2xl">🛍️</Text>
                         <Heading color="#292A2A" size="lg" mx="auto" my="auto">
                           Purchases
                         </Heading>
