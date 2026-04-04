@@ -642,7 +642,7 @@ export default function TabOneScreen({ route, navigation }) {
                 </Stack>
               </Center>
 
-              <Center mb={2} mt={2}>
+              <Center mb={1} mt={2}>
                 <Stack>
                   <Center>
                     <HStack shadow={3} style={styles.button} alignItems="center">
@@ -658,7 +658,7 @@ export default function TabOneScreen({ route, navigation }) {
                 </Stack>
               </Center>
 
-              <Center px={4} mt={2} mb={2}>
+              <Center px={4} mt={0} mb={2}>
                 <Box
                   width="95%"
                   borderWidth={1}
