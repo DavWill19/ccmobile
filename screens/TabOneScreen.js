@@ -633,14 +633,14 @@ export default function TabOneScreen({ route, navigation }) {
                   shadow={9}
                   space={0}
                 >
-                  <Text fontSize="2xs" color="coolGray.700" mb="0" mt="0">Quick Actions</Text>
+                  <Text fontSize="2xs" color="coolGray.700" mb="1" mt="-2">Quick Actions</Text>
 
                   <TouchableOpacity style={{ marginTop: 0 }} onPress={() => { navigation.navigate('Send') }}>
                     <Box style={styles.quickActionPrimary}>
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
-                          <Heading size="xs" color="coolGray.800">Reward Crew</Heading>
-                          <Text fontSize="2xs" color="coolGray.600">Send Crew Coins</Text>
+                          <Heading size="xs" color="coolGray.900">Send Crew Coins</Heading>
+                          <Text fontSize="2xs" color="coolGray.600">Reward your crew</Text>
                         </VStack>
                         <Text fontSize="xl">→</Text>
                       </HStack>
@@ -651,7 +651,7 @@ export default function TabOneScreen({ route, navigation }) {
                     <Box style={styles.quickActionPrimaryAlt}>
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
-                          <Heading size="xs" color="coolGray.800">Give Props</Heading>
+                          <Heading size="xs" color="coolGray.900">Give Props</Heading>
                           <Text fontSize="2xs" color="coolGray.600">Send a quick shoutout</Text>
                         </VStack>
                         <Text fontSize="xl">→</Text>
@@ -664,12 +664,12 @@ export default function TabOneScreen({ route, navigation }) {
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
                           <HStack alignItems="center" space={1}>
-                            <Heading size="xs" color="coolGray.800">Transactions</Heading>
+                            <Heading size="xs" color="coolGray.900">Transactions</Heading>
                             {value?.newTransaction ? (
                               <Box w="2" h="2" rounded="full" bg="amber.400" />
                             ) : null}
                           </HStack>
-                          <Text fontSize="2xs" color="coolGray.500">Activity</Text>
+                          <Text fontSize="2xs" color="coolGray.500">Account activity</Text>
                         </VStack>
                         <Text fontSize="xl">→</Text>
                       </HStack>
@@ -681,12 +681,12 @@ export default function TabOneScreen({ route, navigation }) {
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
                           <HStack alignItems="center" space={1}>
-                            <Heading size="xs" color="coolGray.800">Purchases</Heading>
+                            <Heading size="xs" color="coolGray.900">Purchases</Heading>
                             {value?.newTransaction ? (
                               <Box w="2" h="2" rounded="full" bg="amber.400" />
                             ) : null}
                           </HStack>
-                          <Text fontSize="2xs" color="coolGray.500">Rewards</Text>
+                          <Text fontSize="2xs" color="coolGray.500">Reward Redemptions</Text>
                         </VStack>
                         <Text fontSize="xl">→</Text>
                       </HStack>
@@ -905,7 +905,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     position: 'relative',
     padding: 0,
-    elevation: 5,
+    elevation: 8,
+    shadowColor: '#0f172a',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.22,
+    shadowRadius: 12,
   },
   creditlogo: {
     position: 'absolute',
