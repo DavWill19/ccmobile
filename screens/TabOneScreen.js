@@ -639,8 +639,8 @@ export default function TabOneScreen({ route, navigation }) {
                     <Box style={styles.quickActionPrimary}>
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
-                          <Heading size="xs" color="coolGray.800">Reward Crew</Heading>
-                          <Text fontSize="2xs" color="coolGray.600">Send Crew Coins</Text>
+                          <Heading size="xs" color="coolGray.800">Send Crew Coins</Heading>
+                          <Text fontSize="2xs" color="coolGray.600">Reward your crew</Text>
                         </VStack>
                         <Text fontSize="xl">→</Text>
                       </HStack>
@@ -692,12 +692,8 @@ export default function TabOneScreen({ route, navigation }) {
                       </HStack>
                     </Box>
                   </TouchableOpacity>
-                </Stack>
-              </Center>
 
-              <Center mb={1} mt={2}>
-                <Stack>
-                  <Center>
+                  <Center mt={2}>
                     <HStack shadow={3} style={styles.button} alignItems="center">
                       <expoImage.Image
                         source={require('../assets/images/coinIcon2.gif')} // Make sure to provide the correct path to your GIF
