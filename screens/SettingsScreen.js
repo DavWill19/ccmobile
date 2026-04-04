@@ -1,5 +1,5 @@
 import { StyleSheet, ScrollView, ImageBackground, Image, Alert, Form, TouchableOpacity, Linking, TextInput, Switch, KeyboardAvoidingView, Platform } from "react-native";
-import { NativeBaseProvider, View, Center, Text, Box, Heading, Header, Divider, Stack, HStack, AspectRatio, Button, Modal } from 'native-base';
+import { NativeBaseProvider, View, Center, Text, Box, Heading, Header, Divider, Stack, HStack, AspectRatio, Button, Modal, Badge } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import posts from './sample2';
 import { useNavigation } from '@react-navigation/native';
@@ -77,6 +77,7 @@ function Example(value, setValue) {
     const [isSavingAccountTool, setIsSavingAccountTool] = useState(false);
     const accountToolLockRef = useRef(false);
     const [propsStats, setPropsStats] = useState({ lifetime: 0, month: 0 });
+    const [showPropsModal, setShowPropsModal] = useState(false);
 
     // async function getValueFor(key) {
     //     let result = await SecureStore.getItemAsync(key);
@@ -300,11 +301,11 @@ function Example(value, setValue) {
 
     function getPropsTier(total) {
         const n = Number(total || 0);
-        if (n >= 100) return { label: 'Hall of Fame', emoji: '👑', colorScheme: 'purple' };
-        if (n >= 50) return { label: 'Crew Legend', emoji: '🏆', colorScheme: 'warning' };
-        if (n >= 25) return { label: 'Team Favorite', emoji: '🌟', colorScheme: 'info' };
-        if (n >= 10) return { label: 'Rising Star', emoji: '⭐', colorScheme: 'emerald' };
-        return { label: 'Newcomer', emoji: '🌱', colorScheme: 'coolGray' };
+        if (n >= 100) return { label: 'Hall of Fame', emoji: '👑', colorScheme: 'purple', nextAt: null };
+        if (n >= 50) return { label: 'Crew Legend', emoji: '🏆', colorScheme: 'warning', nextAt: 100 };
+        if (n >= 25) return { label: 'Team Favorite', emoji: '🌟', colorScheme: 'info', nextAt: 50 };
+        if (n >= 10) return { label: 'Rising Star', emoji: '⭐', colorScheme: 'emerald', nextAt: 25 };
+        return { label: 'Newcomer', emoji: '🌱', colorScheme: 'coolGray', nextAt: 10 };
     }
 
     async function loadAdminUsers() {
@@ -767,9 +768,11 @@ function Example(value, setValue) {
                                 {propsStats.lifetime}
                             </Heading>
                         </HStack>
-                        <Badge colorScheme={propsTier.colorScheme} rounded="full" px="2.5" py="1">
-                            <Text fontSize="xs" fontWeight="700">{propsTier.emoji} {propsTier.label}</Text>
-                        </Badge>
+                        <TouchableOpacity onPress={() => setShowPropsModal(true)}>
+                            <Badge colorScheme={propsTier.colorScheme} rounded="full" px="2.5" py="1">
+                                <Text fontSize="xs" fontWeight="700">{propsTier.emoji} {propsTier.label}</Text>
+                            </Badge>
+                        </TouchableOpacity>
                     </HStack>
                     <Divider />
                     {value.admin ? (
@@ -940,6 +943,36 @@ function Example(value, setValue) {
                             <Modal.Footer>
                                 <Button variant="ghost" mr="2" onPress={() => setShowSelfBudgetModal(false)}>Cancel</Button>
                                 <Button bg="amber.600" onPress={setMyBudget} isLoading={isSavingAccountTool} isDisabled={isSavingAccountTool}>Save</Button>
+                            </Modal.Footer>
+                        </Modal.Content>
+                    </Modal>
+
+                    <Modal isOpen={showPropsModal} onClose={() => setShowPropsModal(false)}>
+                        <Modal.Content>
+                            <Modal.Header>Props Profile</Modal.Header>
+                            <Modal.Body>
+                                <VStack space={3}>
+                                    <HStack justifyContent="space-between" alignItems="center">
+                                        <Text color="coolGray.600">Lifetime Props</Text>
+                                        <Heading size="md">{propsStats.lifetime}</Heading>
+                                    </HStack>
+                                    <HStack justifyContent="space-between" alignItems="center">
+                                        <Text color="coolGray.600">Current Tier</Text>
+                                        <Badge colorScheme={propsTier.colorScheme} rounded="full" px="2.5" py="1">
+                                            <Text fontSize="xs" fontWeight="700">{propsTier.emoji} {propsTier.label}</Text>
+                                        </Badge>
+                                    </HStack>
+                                    {propsTier.nextAt ? (
+                                        <Text color="coolGray.700">
+                                            {propsTier.nextAt - Number(propsStats.lifetime || 0)} more Props to reach the next tier.
+                                        </Text>
+                                    ) : (
+                                        <Text color="emerald.700">Top tier unlocked. You’re in the Hall of Fame 👑</Text>
+                                    )}
+                                </VStack>
+                            </Modal.Body>
+                            <Modal.Footer>
+                                <Button onPress={() => setShowPropsModal(false)}>Nice</Button>
                             </Modal.Footer>
                         </Modal.Content>
                     </Modal>
