@@ -581,7 +581,8 @@ export default function TabOneScreen({ route, navigation }) {
                   borderWidth={1}
                   style={{ borderRadius: 14, backgroundColor: 'rgba(255,255,255, 0.95)' }}
                   px={2}
-                  py={1}
+                  pt={1}
+                  pb={2}
                   mt={0}
                   shadow={9}
                   space={0}
@@ -909,42 +910,42 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#38bdf8',
     borderRadius: 11,
-    paddingVertical: 7,
+    paddingVertical: 6,
     paddingHorizontal: 10,
-    marginBottom: 5,
+    marginBottom: 4,
   },
   quickActionPrimaryAlt: {
     backgroundColor: '#fff7d6',
     borderWidth: 1,
     borderColor: '#facc15',
     borderRadius: 11,
-    paddingVertical: 7,
+    paddingVertical: 6,
     paddingHorizontal: 10,
-    marginBottom: 5,
+    marginBottom: 4,
   },
   quickActionMiniBlue: {
     backgroundColor: '#f0f9ff',
     borderWidth: 1,
     borderColor: '#7dd3fc',
     borderRadius: 11,
-    paddingVertical: 7,
+    paddingVertical: 6,
     paddingHorizontal: 10,
-    minHeight: 54,
+    minHeight: 50,
     justifyContent: 'center',
     position: 'relative',
-    marginTop: 5,
+    marginTop: 4,
   },
   quickActionMiniAmber: {
     backgroundColor: '#fffbeb',
     borderWidth: 1,
     borderColor: '#fbbf24',
     borderRadius: 11,
-    paddingVertical: 7,
+    paddingVertical: 6,
     paddingHorizontal: 10,
-    minHeight: 54,
+    minHeight: 50,
     justifyContent: 'center',
     position: 'relative',
-    marginTop: 5,
+    marginTop: 4,
   },
   balanceValue: {
     color: "#ffcc00",
