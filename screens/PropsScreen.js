@@ -16,12 +16,18 @@ import { UserContext } from "./UserContext";
 import { getErrorMessage, safeApi } from "../utils/apiClient";
 
 const PROP_REASONS = [
-  "Great teamwork",
-  "Covered a shift",
-  "Crushed service",
-  "Helped me out",
-  "Went above and beyond",
-  "Positive attitude",
+  "🙌 Big help",
+  "🔥 Great hustle",
+  "💪 Strong work",
+  "✨ Awesome attitude",
+  "🤝 Great teammate",
+  "🚀 Crushed it",
+  "👏 Great effort",
+  "🧠 Smart thinking",
+  "🎯 Came through",
+  "🌟 Made a difference",
+  "⚡ Brought the energy",
+  "😊 Positive vibes",
 ];
 
 const MAX_MESSAGE_LENGTH = 120;
@@ -82,8 +88,7 @@ export default function PropsScreen() {
       const first = (u.firstname || "").toLowerCase();
       const last = (u.lastname || "").toLowerCase();
       const full = `${first} ${last}`.trim();
-      const username = (u.username || "").toLowerCase();
-      return first.includes(needle) || last.includes(needle) || full.includes(needle) || username.includes(needle);
+      return first.includes(needle) || last.includes(needle) || full.includes(needle);
     });
   }, [users, userSearch]);
 
