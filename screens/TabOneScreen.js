@@ -555,8 +555,8 @@ export default function TabOneScreen({ route, navigation }) {
                   duration: 450
                 }
               }}>
-                <Center mt={createMargin() - 5} mb={2}>
-                  <View mt={createMargin() - 5} shadow={7}>
+                <Center mt={createMargin() - 6} mb={3}>
+                  <View mt={createMargin() - 6} shadow={7}>
                     <Image
                       shadow={7}
                       height={createHeight()}
@@ -573,7 +573,7 @@ export default function TabOneScreen({ route, navigation }) {
 
               </PresenceTransition>
 
-              <Center mt={-1} mb={2}>
+              <Center mt={0} mb={2}>
 
                 <Stack
                   borderColor="#b2c2d1"
