@@ -224,53 +224,59 @@ export default function PropsScreen() {
       </ImageBackground>
 
       <Modal visible={showUserSelect} transparent animationType="slide" onRequestClose={() => setShowUserSelect(false)}>
-        <ViewOverlay onPress={() => setShowUserSelect(false)} />
-        <Box style={styles.modalCard}>
-          <HStack justifyContent="space-between" alignItems="center" mb={2}>
-            <Heading size="md">Select teammate</Heading>
-            <TouchableOpacity onPress={() => setShowUserSelect(false)}>
-              <Ionicons name="close" size={24} color="#111827" />
-            </TouchableOpacity>
-          </HStack>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          keyboardVerticalOffset={Platform.OS === "ios" ? 16 : 0}
+          style={styles.modalRoot}
+        >
+          <ViewOverlay onPress={() => setShowUserSelect(false)} />
+          <Box style={styles.modalCard}>
+            <HStack justifyContent="space-between" alignItems="center" mb={2}>
+              <Heading size="md">Select teammate</Heading>
+              <TouchableOpacity onPress={() => setShowUserSelect(false)}>
+                <Ionicons name="close" size={24} color="#111827" />
+              </TouchableOpacity>
+            </HStack>
 
-          <Box style={styles.searchWrap}>
-            <Ionicons name="search" size={16} color="#6b7280" />
-            <TextInput
-              style={styles.searchInput}
-              value={userSearch}
-              onChangeText={setUserSearch}
-              placeholder="Search teammate..."
-              placeholderTextColor="#9ca3af"
-            />
+            <Box style={styles.searchWrap}>
+              <Ionicons name="search" size={16} color="#6b7280" />
+              <TextInput
+                style={styles.searchInput}
+                value={userSearch}
+                onChangeText={setUserSearch}
+                placeholder="Search teammate..."
+                placeholderTextColor="#9ca3af"
+              />
+            </Box>
+
+            <ScrollView style={{ maxHeight: 300 }} keyboardShouldPersistTaps="handled">
+              <VStack space={2} mt={2}>
+                {filteredUsers.map((u) => {
+                  const fullName = `${u.firstname || ""} ${u.lastname || ""}`.trim();
+                  const isActive = u._id === selectedUserId;
+                  return (
+                    <TouchableOpacity
+                      key={u._id}
+                      onPress={() => {
+                        setSelectedUserId(u._id);
+                        setShowUserSelect(false);
+                      }}
+                    >
+                      <Box borderWidth={1} borderColor={isActive ? "cyan.500" : "coolGray.200"} bg={isActive ? "cyan.50" : "white"} borderRadius={8} p={3}>
+                        <Text color="coolGray.800">{fullName || u.username}</Text>
+                      </Box>
+                    </TouchableOpacity>
+                  );
+                })}
+                {filteredUsers.length === 0 && (
+                  <Center py={4}>
+                    <Text color="coolGray.500">No teammate matches that search.</Text>
+                  </Center>
+                )}
+              </VStack>
+            </ScrollView>
           </Box>
-
-          <ScrollView style={{ maxHeight: 300 }} keyboardShouldPersistTaps="handled">
-            <VStack space={2} mt={2}>
-              {filteredUsers.map((u) => {
-                const fullName = `${u.firstname || ""} ${u.lastname || ""}`.trim();
-                const isActive = u._id === selectedUserId;
-                return (
-                  <TouchableOpacity
-                    key={u._id}
-                    onPress={() => {
-                      setSelectedUserId(u._id);
-                      setShowUserSelect(false);
-                    }}
-                  >
-                    <Box borderWidth={1} borderColor={isActive ? "cyan.500" : "coolGray.200"} bg={isActive ? "cyan.50" : "white"} borderRadius={8} p={3}>
-                      <Text color="coolGray.800">{fullName || u.username}</Text>
-                    </Box>
-                  </TouchableOpacity>
-                );
-              })}
-              {filteredUsers.length === 0 && (
-                <Center py={4}>
-                  <Text color="coolGray.500">No teammate matches that search.</Text>
-                </Center>
-              )}
-            </VStack>
-          </ScrollView>
-        </Box>
+        </KeyboardAvoidingView>
       </Modal>
 
       <Modal visible={showReasonSelect} transparent animationType="slide" onRequestClose={() => setShowReasonSelect(false)}>
@@ -339,6 +345,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+  },
+  modalRoot: {
+    flex: 1,
   },
   overlay: {
     flex: 1,
