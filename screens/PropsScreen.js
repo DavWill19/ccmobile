@@ -1,11 +1,21 @@
 import React, { useContext, useEffect, useMemo, useState } from "react";
-import { Alert, ImageBackground, KeyboardAvoidingView, Platform, StyleSheet, TouchableOpacity } from "react-native";
+import {
+  Alert,
+  ImageBackground,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  TouchableOpacity,
+} from "react-native";
 import { Box, Button, Center, Heading, HStack, NativeBaseProvider, ScrollView, Text, TextArea, VStack } from "native-base";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import * as SecureStore from "expo-secure-store";
 import { UserContext } from "./UserContext";
-import { apiUrl, getErrorMessage, safeApi } from "../utils/apiClient";
+import { getErrorMessage, safeApi } from "../utils/apiClient";
 
 const PROP_REASONS = [
   "Great teamwork",
@@ -28,6 +38,10 @@ export default function PropsScreen() {
   const [selectedReason, setSelectedReason] = useState(PROP_REASONS[0]);
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [showUserSelect, setShowUserSelect] = useState(false);
+  const [showReasonSelect, setShowReasonSelect] = useState(false);
+  const [userSearch, setUserSearch] = useState("");
 
   useEffect(() => {
     let mounted = true;
@@ -61,6 +75,19 @@ export default function PropsScreen() {
   }, [value?.portalId, value?.username]);
 
   const recipient = useMemo(() => users.find((u) => u._id === selectedUserId), [users, selectedUserId]);
+
+  const filteredUsers = useMemo(() => {
+    const needle = userSearch.trim().toLowerCase();
+    if (!needle) return users;
+
+    return users.filter((u) => {
+      const first = (u.firstname || "").toLowerCase();
+      const last = (u.lastname || "").toLowerCase();
+      const full = `${first} ${last}`.trim();
+      const username = (u.username || "").toLowerCase();
+      return first.includes(needle) || last.includes(needle) || full.includes(needle) || username.includes(needle);
+    });
+  }, [users, userSearch]);
 
   const remaining = MAX_MESSAGE_LENGTH - message.length;
 
@@ -152,32 +179,22 @@ export default function PropsScreen() {
             <Box style={styles.card}>
               <VStack space={4}>
                 <Text bold color="coolGray.700">To</Text>
-                <VStack space={2}>
-                  {users.map((u) => {
-                    const isActive = u._id === selectedUserId;
-                    return (
-                      <TouchableOpacity key={u._id} onPress={() => setSelectedUserId(u._id)}>
-                        <Box borderWidth={1} borderColor={isActive ? "cyan.500" : "coolGray.200"} bg={isActive ? "cyan.50" : "white"} borderRadius={8} p={3}>
-                          <Text color="coolGray.800">{`${u.firstname || ""} ${u.lastname || ""}`.trim()}</Text>
-                        </Box>
-                      </TouchableOpacity>
-                    );
-                  })}
-                </VStack>
+                <TouchableOpacity onPress={() => setShowUserSelect(true)}>
+                  <Box style={styles.selector}>
+                    <Text color={recipient ? "coolGray.800" : "coolGray.400"}>
+                      {recipient ? `${recipient.firstname || ""} ${recipient.lastname || ""}`.trim() : "Select teammate"}
+                    </Text>
+                    <Ionicons name="chevron-down" size={18} color="#4b5563" />
+                  </Box>
+                </TouchableOpacity>
 
                 <Text bold color="coolGray.700">Reason</Text>
-                <VStack space={2}>
-                  {PROP_REASONS.map((reason) => {
-                    const isActive = reason === selectedReason;
-                    return (
-                      <TouchableOpacity key={reason} onPress={() => setSelectedReason(reason)}>
-                        <Box borderWidth={1} borderColor={isActive ? "cyan.500" : "coolGray.200"} bg={isActive ? "cyan.50" : "white"} borderRadius={8} p={3}>
-                          <Text color="coolGray.800">{reason}</Text>
-                        </Box>
-                      </TouchableOpacity>
-                    );
-                  })}
-                </VStack>
+                <TouchableOpacity onPress={() => setShowReasonSelect(true)}>
+                  <Box style={styles.selector}>
+                    <Text color="coolGray.800">{selectedReason || "Select reason"}</Text>
+                    <Ionicons name="chevron-down" size={18} color="#4b5563" />
+                  </Box>
+                </TouchableOpacity>
 
                 <HStack justifyContent="space-between" alignItems="center">
                   <Text bold color="coolGray.700">Message (optional)</Text>
@@ -205,8 +222,95 @@ export default function PropsScreen() {
           </ScrollView>
         </KeyboardAvoidingView>
       </ImageBackground>
+
+      <Modal visible={showUserSelect} transparent animationType="slide" onRequestClose={() => setShowUserSelect(false)}>
+        <ViewOverlay onPress={() => setShowUserSelect(false)} />
+        <Box style={styles.modalCard}>
+          <HStack justifyContent="space-between" alignItems="center" mb={2}>
+            <Heading size="md">Select teammate</Heading>
+            <TouchableOpacity onPress={() => setShowUserSelect(false)}>
+              <Ionicons name="close" size={24} color="#111827" />
+            </TouchableOpacity>
+          </HStack>
+
+          <Box style={styles.searchWrap}>
+            <Ionicons name="search" size={16} color="#6b7280" />
+            <TextInput
+              style={styles.searchInput}
+              value={userSearch}
+              onChangeText={setUserSearch}
+              placeholder="Search teammate..."
+              placeholderTextColor="#9ca3af"
+            />
+          </Box>
+
+          <ScrollView style={{ maxHeight: 300 }} keyboardShouldPersistTaps="handled">
+            <VStack space={2} mt={2}>
+              {filteredUsers.map((u) => {
+                const fullName = `${u.firstname || ""} ${u.lastname || ""}`.trim();
+                const isActive = u._id === selectedUserId;
+                return (
+                  <TouchableOpacity
+                    key={u._id}
+                    onPress={() => {
+                      setSelectedUserId(u._id);
+                      setShowUserSelect(false);
+                    }}
+                  >
+                    <Box borderWidth={1} borderColor={isActive ? "cyan.500" : "coolGray.200"} bg={isActive ? "cyan.50" : "white"} borderRadius={8} p={3}>
+                      <Text color="coolGray.800">{fullName || u.username}</Text>
+                    </Box>
+                  </TouchableOpacity>
+                );
+              })}
+              {filteredUsers.length === 0 && (
+                <Center py={4}>
+                  <Text color="coolGray.500">No teammate matches that search.</Text>
+                </Center>
+              )}
+            </VStack>
+          </ScrollView>
+        </Box>
+      </Modal>
+
+      <Modal visible={showReasonSelect} transparent animationType="slide" onRequestClose={() => setShowReasonSelect(false)}>
+        <ViewOverlay onPress={() => setShowReasonSelect(false)} />
+        <Box style={styles.modalCard}>
+          <HStack justifyContent="space-between" alignItems="center" mb={2}>
+            <Heading size="md">Select reason</Heading>
+            <TouchableOpacity onPress={() => setShowReasonSelect(false)}>
+              <Ionicons name="close" size={24} color="#111827" />
+            </TouchableOpacity>
+          </HStack>
+
+          <ScrollView style={{ maxHeight: 320 }} keyboardShouldPersistTaps="handled">
+            <VStack space={2} mt={2}>
+              {PROP_REASONS.map((reason) => {
+                const isActive = reason === selectedReason;
+                return (
+                  <TouchableOpacity
+                    key={reason}
+                    onPress={() => {
+                      setSelectedReason(reason);
+                      setShowReasonSelect(false);
+                    }}
+                  >
+                    <Box borderWidth={1} borderColor={isActive ? "cyan.500" : "coolGray.200"} bg={isActive ? "cyan.50" : "white"} borderRadius={8} p={3}>
+                      <Text color="coolGray.800">{reason}</Text>
+                    </Box>
+                  </TouchableOpacity>
+                );
+              })}
+            </VStack>
+          </ScrollView>
+        </Box>
+      </Modal>
     </NativeBaseProvider>
   );
+}
+
+function ViewOverlay({ onPress }) {
+  return <Pressable style={styles.overlay} onPress={onPress} />;
 }
 
 const styles = StyleSheet.create({
@@ -224,5 +328,47 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#d1d5db",
     padding: 14,
+  },
+  selector: {
+    borderWidth: 1,
+    borderColor: "#d1d5db",
+    borderRadius: 8,
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    backgroundColor: "#fff",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  overlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.3)",
+  },
+  modalCard: {
+    position: "absolute",
+    left: 12,
+    right: 12,
+    bottom: 12,
+    backgroundColor: "#fff",
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#e5e7eb",
+    padding: 12,
+    maxHeight: "75%",
+  },
+  searchWrap: {
+    borderWidth: 1,
+    borderColor: "#d1d5db",
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#fff",
+  },
+  searchInput: {
+    flex: 1,
+    paddingVertical: 10,
+    paddingHorizontal: 8,
+    color: "#111827",
   },
 });
