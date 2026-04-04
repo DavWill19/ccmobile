@@ -667,8 +667,8 @@ export default function TabOneScreen({ route, navigation }) {
                       ) : null}
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
+                          <Heading size="xs" color="coolGray.800">Transactions</Heading>
                           <Text fontSize="2xs" color="coolGray.500">Activity</Text>
-                          <Heading size="sm" color="coolGray.800" mt="0.5">Transactions</Heading>
                         </VStack>
                         <Text fontSize="xl">→</Text>
                       </HStack>
@@ -679,8 +679,8 @@ export default function TabOneScreen({ route, navigation }) {
                     <Box style={styles.quickActionMiniAmber}>
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
+                          <Heading size="xs" color="coolGray.800">Purchases</Heading>
                           <Text fontSize="2xs" color="coolGray.500">Rewards</Text>
-                          <Heading size="sm" color="coolGray.800" mt="0.5">Purchases</Heading>
                         </VStack>
                         <Text fontSize="xl">→</Text>
                       </HStack>
@@ -746,15 +746,15 @@ export default function TabOneScreen({ route, navigation }) {
                                 bg={badge.unlocked ? 'amber.50' : 'coolGray.100'}
                                 rounded="lg"
                                 px="2"
-                                py="2"
-                                minH="20"
+                                py="1.5"
+                                minH="16"
                                 justifyContent="space-between"
                               >
                                 <HStack alignItems="center" space={2}>
                                   <Ionicons name={badge.icon} size={16} color={badge.unlocked ? '#d97706' : '#6b7280'} />
                                   <Text flexShrink={1} fontSize="xs" fontWeight="700" color="coolGray.800">{badge.title}</Text>
                                 </HStack>
-                                <Text fontSize="10" color="coolGray.600" mt="1">{badge.progressLabel}</Text>
+                                <Text fontSize="9" color="coolGray.600" mt="1" numberOfLines={1}>{badge.progressLabel}</Text>
                                 <Box mt="1" h="1.5" bg="coolGray.200" rounded="full" overflow="hidden">
                                   <Box h="1.5" w={`${badge.progress}%`} bg={badge.unlocked ? 'amber.400' : 'coolGray.400'} />
                                 </Box>
@@ -989,7 +989,8 @@ const styles = StyleSheet.create({
     minHeight: 50,
     justifyContent: 'center',
     position: 'relative',
-    marginTop: 4,
+    marginTop: 0,
+    marginBottom: 4,
   },
   quickActionMiniAmber: {
     backgroundColor: '#fffbeb',
@@ -1001,7 +1002,8 @@ const styles = StyleSheet.create({
     minHeight: 50,
     justifyContent: 'center',
     position: 'relative',
-    marginTop: 4,
+    marginTop: 0,
+    marginBottom: 4,
   },
   balanceValue: {
     color: "#ffcc00",
