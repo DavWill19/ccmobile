@@ -199,6 +199,7 @@ export default function TabOneScreen({ route, navigation }) {
     challengesRecentCount: 0,
     announcements7DayCount: 0,
     challenges7DayCount: 0,
+    propsLifetime: 0,
   });
   const isFocused = useIsFocused();
   const badgeSummary = useMemo(() => buildBadgeSummary(value, badgeMetrics), [value, badgeMetrics]);
@@ -376,6 +377,7 @@ export default function TabOneScreen({ route, navigation }) {
           challengesRecentCount: countRecent(earn, cutoff30),
           announcements7DayCount: countRecent(announcements, cutoff7),
           challenges7DayCount: countRecent(earn, cutoff7),
+          propsLifetime: Number(badgeMetrics?.propsLifetime || 0),
         });
       } catch (err) {
         console.log('Badge metrics load failed:', err);
@@ -385,6 +387,34 @@ export default function TabOneScreen({ route, navigation }) {
     loadBadgeMetrics();
   }, [isFocused, value?.admin, value?.portalId]);
 
+  useEffect(() => {
+    if (!isFocused || !value?._id || !value?.portalId) return;
+
+    const loadPropsLifetime = async () => {
+      try {
+        const token = await SecureStore.getItemAsync('token');
+        const headers = {
+          authorization: token ? `bearer ${token}` : 'jwt',
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        };
+
+        const res = await fetch(apiUrl(`/props/totals/${value.portalId}`), { method: 'GET', headers });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data?.success) return;
+
+        const me = (data.leaderboard || []).find((r) => String(r.userId) === String(value._id));
+        setBadgeMetrics((prev) => ({
+          ...prev,
+          propsLifetime: Number(me?.lifetime || 0),
+        }));
+      } catch (err) {
+        // silent fallback
+      }
+    };
+
+    loadPropsLifetime();
+  }, [isFocused, value?._id, value?.portalId]);
   useEffect(() => {
     const identity = value?._id || value?.username;
     if (!identity) return;
@@ -806,6 +836,7 @@ function getLatestHeaderBadgeIcon(value) {
 
 function AppBar(value, badgeMetrics) {
   const latestBadgeIcon = getLatestHeaderBadgeIcon(value);
+  const propsLifetime = Number(badgeMetrics?.propsLifetime || 0);
 
   return (
     <>
@@ -816,6 +847,11 @@ function AppBar(value, badgeMetrics) {
         </HStack>
         <VStack alignItems="flex-end" maxW="55%">
           <HStack space="1" alignItems="center" justifyContent="flex-end">
+            {propsLifetime > 0 ? (
+              <Badge colorScheme="info" rounded="full" px="2" py="0.5">
+                <Text fontSize="xs" fontWeight="700" color="info.800">👏 {propsLifetime}</Text>
+              </Badge>
+            ) : null}
             {latestBadgeIcon ? (
               <Badge colorScheme="amber" rounded="full" px="2" py="0.5">
                 <Ionicons name={latestBadgeIcon} size={16} color="#0284c7" />

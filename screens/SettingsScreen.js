@@ -298,6 +298,15 @@ function Example(value, setValue) {
         return `${cost} Crew Coin${Number(cost) === 1 ? '' : 's'}`;
     }
 
+    function getPropsTier(total) {
+        const n = Number(total || 0);
+        if (n >= 100) return { label: 'Hall of Fame', emoji: '👑', colorScheme: 'purple' };
+        if (n >= 50) return { label: 'Crew Legend', emoji: '🏆', colorScheme: 'warning' };
+        if (n >= 25) return { label: 'Team Favorite', emoji: '🌟', colorScheme: 'info' };
+        if (n >= 10) return { label: 'Rising Star', emoji: '⭐', colorScheme: 'emerald' };
+        return { label: 'Newcomer', emoji: '🌱', colorScheme: 'coolGray' };
+    }
+
     async function loadAdminUsers() {
         if (!value?.portalId) return;
         setAdminLoading(true);
@@ -376,6 +385,8 @@ function Example(value, setValue) {
         const userTotal = users.reduce((sum, u) => sum + (Number(u?.balance) || 0), 0);
         return Math.max(0, userTotal - adminBalance);
     }, [adminUsers]);
+
+    const propsTier = useMemo(() => getPropsTier(propsStats.lifetime), [propsStats.lifetime]);
 
     function syncSelectedUserDefaults(nextUserId) {
         setSelectedUserId(nextUserId);
@@ -747,13 +758,18 @@ function Example(value, setValue) {
                             <Divider />
                         </>
                     ) : null}
-                    <HStack space={2}>
-                        <Heading size="sm" ml="-1">
-                            Props (Lifetime):
-                        </Heading>
-                        <Heading size="sm" >
-                            {propsStats.lifetime}
-                        </Heading>
+                    <HStack space={2} alignItems="center" justifyContent="space-between">
+                        <HStack space={2} alignItems="center">
+                            <Heading size="sm" ml="-1">
+                                Props (Lifetime):
+                            </Heading>
+                            <Heading size="sm" >
+                                {propsStats.lifetime}
+                            </Heading>
+                        </HStack>
+                        <Badge colorScheme={propsTier.colorScheme} rounded="full" px="2.5" py="1">
+                            <Text fontSize="xs" fontWeight="700">{propsTier.emoji} {propsTier.label}</Text>
+                        </Badge>
                     </HStack>
                     <Divider />
                     {value.admin ? (
