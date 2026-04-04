@@ -573,40 +573,25 @@ export default function TabOneScreen({ route, navigation }) {
 
               </PresenceTransition>
 
-              <Center mb={2}>
-                <Stack>
-                  <Center>
-                    <HStack shadow={3} style={styles.button} alignItems="center">
-                      <expoImage.Image
-                        source={require('../assets/images/coinIcon2.gif')} // Make sure to provide the correct path to your GIF
-                        contentFit="contain"
-                        style={styles.coin2}
-
-                      />
-                      <Text shadow={1} style={styles.balanceValue}>{superUser(value, value.balance)}</Text>
-                    </HStack>
-                  </Center>
-                </Stack>
-              </Center>
               <Center mt={0}>
 
                 <Stack
                   borderColor="#b2c2d1"
                   width={"90%"}
                   borderWidth={1}
-                  style={{ borderRadius: 16, backgroundColor: 'rgba(255,255,255, 0.94)' }}
+                  style={{ borderRadius: 14, backgroundColor: 'rgba(255,255,255, 0.95)' }}
                   px={2}
-                  py={2}
-                  mt={4}
+                  py={1.5}
+                  mt={0}
                   shadow={9}
                 >
-                  <Heading size="xs" color="coolGray.700" mb="1">Quick Actions</Heading>
+                  <Heading size="2xs" color="coolGray.700" mb="1">Quick Actions</Heading>
 
                   <TouchableOpacity onPress={() => { navigation.navigate('Send') }}>
                     <Box style={styles.quickActionPrimary}>
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
-                          <Heading size="sm" color="coolGray.800">Reward Crew</Heading>
+                          <Heading size="xs" color="coolGray.800">Reward Crew</Heading>
                           <Text fontSize="2xs" color="coolGray.600">Send Crew Coins</Text>
                         </VStack>
                         <Text fontSize="xl">→</Text>
@@ -618,7 +603,7 @@ export default function TabOneScreen({ route, navigation }) {
                     <Box style={styles.quickActionPrimaryAlt}>
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
-                          <Heading size="sm" color="coolGray.800">Give Props</Heading>
+                          <Heading size="xs" color="coolGray.800">Give Props</Heading>
                           <Text fontSize="2xs" color="coolGray.600">Send a quick shoutout</Text>
                         </VStack>
                         <Text fontSize="xl">→</Text>
@@ -627,7 +612,7 @@ export default function TabOneScreen({ route, navigation }) {
                   </TouchableOpacity>
 
                   <TouchableOpacity onPress={() => { navigation.navigate('History') }}>
-                    <Box style={styles.quickActionMini}>
+                    <Box style={styles.quickActionMiniBlue}>
                       {value?.newTransaction ? (
                         <Box position="absolute" top="2" right="2" w="2.5" h="2.5" rounded="full" bg="amber.400" />
                       ) : null}
@@ -642,7 +627,7 @@ export default function TabOneScreen({ route, navigation }) {
                   </TouchableOpacity>
 
                   <TouchableOpacity onPress={() => { navigation.navigate('Purchases') }}>
-                    <Box style={styles.quickActionMini}>
+                    <Box style={styles.quickActionMiniAmber}>
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
                           <Text fontSize="2xs" color="coolGray.500">Rewards</Text>
@@ -652,6 +637,22 @@ export default function TabOneScreen({ route, navigation }) {
                       </HStack>
                     </Box>
                   </TouchableOpacity>
+                </Stack>
+              </Center>
+
+              <Center mb={1} mt={1}>
+                <Stack>
+                  <Center>
+                    <HStack shadow={3} style={styles.button} alignItems="center">
+                      <expoImage.Image
+                        source={require('../assets/images/coinIcon2.gif')} // Make sure to provide the correct path to your GIF
+                        contentFit="contain"
+                        style={styles.coin2}
+
+                      />
+                      <Text shadow={1} style={styles.balanceValue}>{superUser(value, value.balance)}</Text>
+                    </HStack>
+                  </Center>
                 </Stack>
               </Center>
 
@@ -908,34 +909,46 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   quickActionPrimary: {
-    backgroundColor: '#eef6ff',
+    backgroundColor: '#dbeafe',
     borderWidth: 1,
-    borderColor: '#cfe3ff',
-    borderRadius: 12,
-    paddingVertical: 8,
+    borderColor: '#93c5fd',
+    borderRadius: 11,
+    paddingVertical: 7,
     paddingHorizontal: 10,
-    marginBottom: 6,
+    marginBottom: 5,
   },
   quickActionPrimaryAlt: {
-    backgroundColor: '#eefbf5',
+    backgroundColor: '#dcfce7',
     borderWidth: 1,
-    borderColor: '#cdeedb',
-    borderRadius: 12,
-    paddingVertical: 8,
+    borderColor: '#86efac',
+    borderRadius: 11,
+    paddingVertical: 7,
     paddingHorizontal: 10,
-    marginBottom: 2,
+    marginBottom: 1,
   },
-  quickActionMini: {
-    backgroundColor: '#ffffff',
+  quickActionMiniBlue: {
+    backgroundColor: '#eff6ff',
     borderWidth: 1,
-    borderColor: '#e5e7eb',
-    borderRadius: 12,
-    paddingVertical: 8,
+    borderColor: '#bfdbfe',
+    borderRadius: 11,
+    paddingVertical: 7,
     paddingHorizontal: 10,
-    minHeight: 58,
+    minHeight: 54,
     justifyContent: 'center',
     position: 'relative',
-    marginTop: 6,
+    marginTop: 5,
+  },
+  quickActionMiniAmber: {
+    backgroundColor: '#fffbeb',
+    borderWidth: 1,
+    borderColor: '#fde68a',
+    borderRadius: 11,
+    paddingVertical: 7,
+    paddingHorizontal: 10,
+    minHeight: 54,
+    justifyContent: 'center',
+    position: 'relative',
+    marginTop: 5,
   },
   balanceValue: {
     color: "#ffcc00",
