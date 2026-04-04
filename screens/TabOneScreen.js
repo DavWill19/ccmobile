@@ -733,35 +733,34 @@ export default function TabOneScreen({ route, navigation }) {
                     {badgeRows.map((row, rowIndex) => (
                       <HStack key={`badge-row-${rowIndex}`} justifyContent="space-between" alignItems="stretch">
                         {row.map((badge) => (
-                          <TouchableOpacity
-                            key={badge.key}
-                            style={{ width: '49%', alignSelf: 'stretch' }}
-                            onPress={() => {
-                              setSelectedBadge(badge);
-                              setShowBadgeModal(true);
-                            }}
-                          >
-                            <Box
-                              borderWidth={1}
-                              borderColor={badge.unlocked ? 'amber.400' : 'coolGray.300'}
-                              bg={badge.unlocked ? 'amber.50' : 'coolGray.100'}
-                              rounded="lg"
-                              px="2"
-                              py="2"
-                              width="100%"
-                              minH="20"
-                              justifyContent="space-between"
+                          <Box key={badge.key} width="49%">
+                            <TouchableOpacity
+                              onPress={() => {
+                                setSelectedBadge(badge);
+                                setShowBadgeModal(true);
+                              }}
                             >
-                              <HStack alignItems="center" space={2}>
-                                <Ionicons name={badge.icon} size={16} color={badge.unlocked ? '#d97706' : '#6b7280'} />
-                                <Text flexShrink={1} fontSize="xs" fontWeight="700" color="coolGray.800">{badge.title}</Text>
-                              </HStack>
-                              <Text fontSize="10" color="coolGray.600" mt="1">{badge.progressLabel}</Text>
-                              <Box mt="1" h="1.5" bg="coolGray.200" rounded="full" overflow="hidden">
-                                <Box h="1.5" w={`${badge.progress}%`} bg={badge.unlocked ? 'amber.400' : 'coolGray.400'} />
+                              <Box
+                                borderWidth={1}
+                                borderColor={badge.unlocked ? 'amber.400' : 'coolGray.300'}
+                                bg={badge.unlocked ? 'amber.50' : 'coolGray.100'}
+                                rounded="lg"
+                                px="2"
+                                py="2"
+                                minH="20"
+                                justifyContent="space-between"
+                              >
+                                <HStack alignItems="center" space={2}>
+                                  <Ionicons name={badge.icon} size={16} color={badge.unlocked ? '#d97706' : '#6b7280'} />
+                                  <Text flexShrink={1} fontSize="xs" fontWeight="700" color="coolGray.800">{badge.title}</Text>
+                                </HStack>
+                                <Text fontSize="10" color="coolGray.600" mt="1">{badge.progressLabel}</Text>
+                                <Box mt="1" h="1.5" bg="coolGray.200" rounded="full" overflow="hidden">
+                                  <Box h="1.5" w={`${badge.progress}%`} bg={badge.unlocked ? 'amber.400' : 'coolGray.400'} />
+                                </Box>
                               </Box>
-                            </Box>
-                          </TouchableOpacity>
+                            </TouchableOpacity>
+                          </Box>
                         ))}
                         {row.length === 1 ? <Box width="49%" /> : null}
                       </HStack>
