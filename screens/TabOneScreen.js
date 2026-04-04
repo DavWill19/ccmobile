@@ -622,8 +622,10 @@ export default function TabOneScreen({ route, navigation }) {
               <Center mt={0} mb={2}>
 
                 <Stack
+                  borderColor="#b2c2d1"
                   width={"90%"}
-                  style={{ borderRadius: 14, backgroundColor: '#ffffff' }}
+                  borderWidth={1}
+                  style={{ borderRadius: 14, backgroundColor: 'rgba(255,255,255, 0.95)' }}
                   px={3}
                   pt={3}
                   pb={3}
@@ -962,21 +964,27 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   quickActionPrimary: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#e0f2fe',
+    borderWidth: 1,
+    borderColor: '#38bdf8',
     borderRadius: 11,
     paddingVertical: 6,
     paddingHorizontal: 10,
     marginBottom: 4,
   },
   quickActionPrimaryAlt: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#fff7d6',
+    borderWidth: 1,
+    borderColor: '#facc15',
     borderRadius: 11,
     paddingVertical: 6,
     paddingHorizontal: 10,
     marginBottom: 4,
   },
   quickActionMiniBlue: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#f0f9ff',
+    borderWidth: 1,
+    borderColor: '#7dd3fc',
     borderRadius: 11,
     paddingVertical: 6,
     paddingHorizontal: 10,
@@ -987,7 +995,9 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   quickActionMiniAmber: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#fffbeb',
+    borderWidth: 1,
+    borderColor: '#fbbf24',
     borderRadius: 11,
     paddingVertical: 6,
     paddingHorizontal: 10,
