@@ -638,7 +638,7 @@ export default function TabOneScreen({ route, navigation }) {
                     </Box>
                     <TouchableOpacity onPress={() => { navigation.navigate('Props') }}>
                       <HStack px="4" space={2}>
-                        <Ionicons name="hand-right-outline" size={28} color="#292A2A" />
+                        <Ionicons name="fitness-outline" size={28} color="#292A2A" />
                         <Heading color="#292A2A" size="lg" mx="auto" my="auto">
                           Send Props
                         </Heading>
