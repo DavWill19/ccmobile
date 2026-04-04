@@ -555,8 +555,8 @@ export default function TabOneScreen({ route, navigation }) {
                   duration: 450
                 }
               }}>
-                <Center mt={createMargin() - 2} mb={2}>
-                  <View mt={createMargin() - 2} shadow={7}>
+                <Center mt={createMargin() - 3} mb={2}>
+                  <View mt={createMargin() - 3} shadow={7}>
                     <Image
                       shadow={7}
                       height={createHeight()}
@@ -573,7 +573,7 @@ export default function TabOneScreen({ route, navigation }) {
 
               </PresenceTransition>
 
-              <Center mt={0}>
+              <Center mt={-1}>
 
                 <Stack
                   borderColor="#b2c2d1"
@@ -641,7 +641,7 @@ export default function TabOneScreen({ route, navigation }) {
                 </Stack>
               </Center>
 
-              <Center mb={1} mt={2}>
+              <Center mb={1} mt={3}>
                 <Stack>
                   <Center>
                     <HStack shadow={3} style={styles.button} alignItems="center">
@@ -807,7 +807,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
     marginBottom: "-15%",
     marginTop: "-15%",
-    transform: [{ translateY: -15 }],
+    transform: [{ translateY: -20 }],
   },
   button: {
     backgroundColor: '#ffffff',
