@@ -555,8 +555,8 @@ export default function TabOneScreen({ route, navigation }) {
                   duration: 450
                 }
               }}>
-                <Center mt={createMargin()}>
-                  <View mt={createMargin()} shadow={7}>
+                <Center mt={createMargin() - 1} mb={2}>
+                  <View mt={createMargin() - 1} shadow={7}>
                     <Image
                       shadow={7}
                       height={createHeight()}
@@ -586,6 +586,8 @@ export default function TabOneScreen({ route, navigation }) {
                   shadow={9}
                   space={0}
                 >
+                  <Text fontSize="2xs" color="coolGray.700" mb="0" mt="0">Quick Actions</Text>
+
                   <TouchableOpacity style={{ marginTop: 0 }} onPress={() => { navigation.navigate('Send') }}>
                     <Box style={styles.quickActionPrimary}>
                       <HStack alignItems="center" justifyContent="space-between">
@@ -805,7 +807,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
     marginBottom: "-15%",
     marginTop: "-15%",
-    transform: [{ translateY: -10 }],
+    transform: [{ translateY: -15 }],
   },
   button: {
     backgroundColor: '#ffffff',
