@@ -555,8 +555,8 @@ export default function TabOneScreen({ route, navigation }) {
                   duration: 450
                 }
               }}>
-                <Center mt={createMargin() - 1} mb={2}>
-                  <View mt={createMargin() - 1} shadow={7}>
+                <Center mt={createMargin() - 2} mb={2}>
+                  <View mt={createMargin() - 2} shadow={7}>
                     <Image
                       shadow={7}
                       height={createHeight()}
@@ -641,7 +641,7 @@ export default function TabOneScreen({ route, navigation }) {
                 </Stack>
               </Center>
 
-              <Center mb={1} mt={1}>
+              <Center mb={1} mt={2}>
                 <Stack>
                   <Center>
                     <HStack shadow={3} style={styles.button} alignItems="center">
