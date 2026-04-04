@@ -612,17 +612,17 @@ export default function TabOneScreen({ route, navigation }) {
                   <HStack mt="2" space={2}>
                     <TouchableOpacity style={{ flex: 1 }} onPress={() => { navigation.navigate('History') }}>
                       <Box style={styles.quickActionMini}>
-                        <Text fontSize="xs" color="coolGray.500">Activity</Text>
-                        <HStack alignItems="center" justifyContent="space-between" mt="1">
-                          <Heading size="sm" color="coolGray.800">Transactions</Heading>
-                          {alertNew(value.newTransaction)}
-                        </HStack>
+                        {value?.newTransaction ? (
+                          <Box position="absolute" top="2" right="2" w="2.5" h="2.5" rounded="full" bg="amber.400" />
+                        ) : null}
+                        <Text fontSize="xs" color="coolGray.500" textAlign="center">Activity</Text>
+                        <Heading size="sm" color="coolGray.800" mt="1" textAlign="center">Transactions</Heading>
                       </Box>
                     </TouchableOpacity>
                     <TouchableOpacity style={{ flex: 1 }} onPress={() => { navigation.navigate('Purchases') }}>
                       <Box style={styles.quickActionMini}>
-                        <Text fontSize="xs" color="coolGray.500">Rewards</Text>
-                        <Heading size="sm" color="coolGray.800" mt="1">Purchases</Heading>
+                        <Text fontSize="xs" color="coolGray.500" textAlign="center">Rewards</Text>
+                        <Heading size="sm" color="coolGray.800" mt="1" textAlign="center">Purchases</Heading>
                       </Box>
                     </TouchableOpacity>
                   </HStack>
@@ -925,6 +925,9 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 10,
     minHeight: 72,
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'relative',
   },
   balanceValue: {
     color: "#ffcc00",
