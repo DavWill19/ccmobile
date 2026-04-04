@@ -39,7 +39,7 @@ export default function PropsScreen() {
   const [token, setToken] = useState("");
   const [users, setUsers] = useState([]);
   const [selectedUserId, setSelectedUserId] = useState("");
-  const [selectedReason, setSelectedReason] = useState(PROP_REASONS[0]);
+  const [selectedReason, setSelectedReason] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -70,7 +70,6 @@ export default function PropsScreen() {
       const roster = Array.isArray(response.data) ? response.data : [];
       const filtered = roster.filter((u) => u?._id && u.username !== value?.username && !u.disabled);
       setUsers(filtered);
-      if (filtered.length) setSelectedUserId(filtered[0]._id);
     })();
 
     return () => {
@@ -211,7 +210,7 @@ export default function PropsScreen() {
                 <TouchableOpacity onPress={() => setShowUserSelect((v) => !v)}>
                   <Box style={styles.selector}>
                     <Text color={recipient ? "coolGray.800" : "coolGray.400"}>
-                      {recipient ? `${recipient.firstname || ""} ${recipient.lastname || ""}`.trim() : "Select teammate"}
+                      {recipient ? `${recipient.firstname || ""} ${recipient.lastname || ""}`.trim() : "Pick a teammate"}
                     </Text>
                     <Ionicons name={showUserSelect ? "chevron-up" : "chevron-down"} size={18} color="#4b5563" />
                   </Box>
@@ -262,7 +261,7 @@ export default function PropsScreen() {
                 <Text bold color="coolGray.700">Reason</Text>
                 <TouchableOpacity onPress={() => setShowReasonSelect((v) => !v)}>
                   <Box style={styles.selector}>
-                    <Text color="coolGray.800">{selectedReason || "Select reason"}</Text>
+                    <Text color={selectedReason ? "coolGray.800" : "coolGray.400"}>{selectedReason || "Why are you giving Props?"}</Text>
                     <Ionicons name={showReasonSelect ? "chevron-up" : "chevron-down"} size={18} color="#4b5563" />
                   </Box>
                 </TouchableOpacity>
