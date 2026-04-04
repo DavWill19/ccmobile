@@ -539,7 +539,7 @@ export default function TabOneScreen({ route, navigation }) {
               />
             }
           >
-            <VStack h={"100%"} mt={2} flexDirection="column" justifyContent="space-around">
+            <VStack h={"100%"} mt={2} flexDirection="column" justifyContent="flex-start">
               <Center>
                 <Stack w={"100%"}>
                   <Image alt="topper" style={styles.topper} source={require('../assets/images/crewcoinwhite.png')} resizeMode="contain" />
