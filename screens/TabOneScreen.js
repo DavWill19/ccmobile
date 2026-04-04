@@ -568,7 +568,6 @@ export default function TabOneScreen({ route, navigation }) {
                 <Box mt="1" h="2" bg="coolGray.200" rounded="full" overflow="hidden">
                   <Box h="2" w={`${Math.max(0, Math.min(100, Number(selectedBadge?.progress || 0)))}%`} bg={selectedBadge?.unlocked ? 'amber.400' : 'coolGray.400'} />
                 </Box>
-                <Text color="coolGray.500" fontSize="xs">Tip: Encourage your team to complete these regularly for stronger long-term engagement.</Text>
               </VStack>
             </Modal.Body>
             <Modal.Footer>
@@ -662,12 +661,14 @@ export default function TabOneScreen({ route, navigation }) {
 
                   <TouchableOpacity onPress={() => { navigation.navigate('History') }}>
                     <Box style={styles.quickActionMiniBlue}>
-                      {value?.newTransaction ? (
-                        <Box position="absolute" top="2" right="2" w="2.5" h="2.5" rounded="full" bg="amber.400" />
-                      ) : null}
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
-                          <Heading size="xs" color="coolGray.800">Transactions</Heading>
+                          <HStack alignItems="center" space={1}>
+                            <Heading size="xs" color="coolGray.800">Transactions</Heading>
+                            {value?.newTransaction ? (
+                              <Box w="2" h="2" rounded="full" bg="amber.400" />
+                            ) : null}
+                          </HStack>
                           <Text fontSize="2xs" color="coolGray.500">Activity</Text>
                         </VStack>
                         <Text fontSize="xl">→</Text>
@@ -679,7 +680,12 @@ export default function TabOneScreen({ route, navigation }) {
                     <Box style={styles.quickActionMiniAmber}>
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
-                          <Heading size="xs" color="coolGray.800">Purchases</Heading>
+                          <HStack alignItems="center" space={1}>
+                            <Heading size="xs" color="coolGray.800">Purchases</Heading>
+                            {value?.newTransaction ? (
+                              <Box w="2" h="2" rounded="full" bg="amber.400" />
+                            ) : null}
+                          </HStack>
                           <Text fontSize="2xs" color="coolGray.500">Rewards</Text>
                         </VStack>
                         <Text fontSize="xl">→</Text>
