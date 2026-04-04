@@ -573,11 +573,8 @@ export default function TabOneScreen({ route, navigation }) {
 
               </PresenceTransition>
 
-              <Center mb={5}>
+              <Center mb={2}>
                 <Stack>
-                  <Center mt={createMargin()}>
-                    <Heading mt={1} size="lg" color="#282A3A">Balance:</Heading>
-                  </Center>
                   <Center>
                     <HStack shadow={3} style={styles.button} alignItems="center">
                       <expoImage.Image
@@ -591,7 +588,7 @@ export default function TabOneScreen({ route, navigation }) {
                   </Center>
                 </Stack>
               </Center>
-              <Center mt={1}>
+              <Center mt={0}>
 
                 <Stack
                   borderColor="#b2c2d1"
