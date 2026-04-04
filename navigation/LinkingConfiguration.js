@@ -17,6 +17,7 @@ export default {
       Settings: "settings",
       History: "history",
       Send: "send",
+      Props: "props",
       Purchases: "purchases",
       Root: {
         screens: {

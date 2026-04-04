@@ -18,6 +18,7 @@ import LinkingConfiguration from "./LinkingConfiguration";
 import { UserContext } from "../screens/UserContext";
 import React, { useState, useContext } from "react";
 import PurchaseScreen from "../screens/PurchaseScreen";
+import PropsScreen from "../screens/PropsScreen";
 
 export default function Navigation({ colorScheme }) {
   const [value, setValue] = useState({});
@@ -84,6 +85,11 @@ const { value, setValue } = useContext(UserContext);
       
         name="Purchases"
         component={PurchaseScreen}
+      />
+
+      <Stack.Screen
+        name="Props"
+        component={PropsScreen}
       />
 
     </Stack.Navigator>

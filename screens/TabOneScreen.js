@@ -593,6 +593,36 @@ export default function TabOneScreen({ route, navigation }) {
                     borderColor="blueGray.400"
                     borderWidth="1"
                     _dark={{
+                      borderColor: "lightBlue.500",
+                      backgroundColor: "lightBlue.500",
+                    }}
+                    _web={{
+                      shadow: 2,
+                      borderWidth: 0,
+                    }}
+                    _light={{
+                      backgroundColor: "lightBlue.500",
+                    }}
+                  >
+                    <Box>
+                    </Box>
+                    <TouchableOpacity onPress={() => { navigation.navigate('Props') }}>
+                      <HStack px="4" space={2}>
+                        <Ionicons name="sparkles-outline" size={28} color="#292A2A" />
+                        <Heading color="#292A2A" size="lg" mx="auto" my="auto">
+                          Send Props
+                        </Heading>
+                      </HStack>
+                    </TouchableOpacity>
+                  </Box>
+                  <Box
+                    p={createPadding()}
+                    shadow={3}
+                    mt={3}
+                    rounded="lg"
+                    borderColor="blueGray.400"
+                    borderWidth="1"
+                    _dark={{
                       borderColor: "blueGray.600",
                       backgroundColor: "blueGray.700",
                     }}
