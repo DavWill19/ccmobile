@@ -749,15 +749,6 @@ function Example(value, setValue) {
                     ) : null}
                     <HStack space={2}>
                         <Heading size="sm" ml="-1">
-                            Props (This Month):
-                        </Heading>
-                        <Heading size="sm" >
-                            {propsStats.month}
-                        </Heading>
-                    </HStack>
-                    <Divider />
-                    <HStack space={2}>
-                        <Heading size="sm" ml="-1">
                             Props (Lifetime):
                         </Heading>
                         <Heading size="sm" >
