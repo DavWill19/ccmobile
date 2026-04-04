@@ -565,6 +565,9 @@ export default function TabOneScreen({ route, navigation }) {
                   {selectedBadge?.impact || 'Regular engagement helps build team motivation, trust, and performance over time.'}
                 </Text>
                 <Text color="coolGray.600">Progress: {selectedBadge?.progressLabel || 'Keep going to unlock this badge.'}</Text>
+                <Box mt="1" h="2" bg="coolGray.200" rounded="full" overflow="hidden">
+                  <Box h="2" w={`${Math.max(0, Math.min(100, Number(selectedBadge?.progress || 0)))}%`} bg={selectedBadge?.unlocked ? 'amber.400' : 'coolGray.400'} />
+                </Box>
                 <Text color="coolGray.500" fontSize="xs">Tip: Encourage your team to complete these regularly for stronger long-term engagement.</Text>
               </VStack>
             </Modal.Body>
@@ -732,7 +735,7 @@ export default function TabOneScreen({ route, navigation }) {
                         {row.map((badge) => (
                           <TouchableOpacity
                             key={badge.key}
-                            style={{ width: '49%' }}
+                            style={{ width: '49%', alignSelf: 'stretch' }}
                             onPress={() => {
                               setSelectedBadge(badge);
                               setShowBadgeModal(true);
@@ -746,6 +749,8 @@ export default function TabOneScreen({ route, navigation }) {
                               px="2"
                               py="2"
                               width="100%"
+                              minH="20"
+                              justifyContent="space-between"
                             >
                               <HStack alignItems="center" space={2}>
                                 <Ionicons name={badge.icon} size={16} color={badge.unlocked ? '#d97706' : '#6b7280'} />
