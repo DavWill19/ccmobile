@@ -8,7 +8,7 @@ import {
   TextInput,
   TouchableOpacity,
 } from "react-native";
-import { Box, Button, Center, Heading, HStack, NativeBaseProvider, ScrollView, Text, TextArea, VStack } from "native-base";
+import { Box, Button, Center, Heading, HStack, NativeBaseProvider, ScrollView, Text, VStack } from "native-base";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import * as SecureStore from "expo-secure-store";
@@ -173,7 +173,7 @@ export default function PropsScreen() {
       </HStack>
 
       <ImageBackground imageStyle={{ opacity: 0.15 }} style={styles.image} source={require("../assets/images/splashbg2.png")} resizeMode="cover">
-        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }}>
+        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
             <Box style={styles.card}>
               <VStack space={4}>
@@ -266,12 +266,18 @@ export default function PropsScreen() {
                   <Text bold color="coolGray.700">Message (optional)</Text>
                   <Text fontSize="xs" color={remaining < 0 ? "red.500" : "coolGray.500"}>{remaining}</Text>
                 </HStack>
-                <TextArea
+                <TextInput
                   value={message}
+                  onFocus={() => {
+                    setShowUserSelect(false);
+                    setShowReasonSelect(false);
+                  }}
                   onChangeText={(t) => setMessage((t || "").slice(0, MAX_MESSAGE_LENGTH))}
-                  h={24}
+                  style={styles.messageInput}
+                  multiline
+                  textAlignVertical="top"
                   placeholder="Say something nice..."
-                  autoCompleteType={undefined}
+                  placeholderTextColor="#9ca3af"
                 />
 
                 <Button isLoading={isSubmitting} isDisabled={isSubmitting || users.length === 0} onPress={onSubmit} bg="cyan.500">
@@ -347,5 +353,15 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 8,
     color: "#111827",
+  },
+  messageInput: {
+    borderWidth: 1,
+    borderColor: "#d1d5db",
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    minHeight: 96,
+    color: "#111827",
+    backgroundColor: "#fff",
   },
 });
