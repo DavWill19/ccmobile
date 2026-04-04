@@ -591,7 +591,7 @@ export default function TabOneScreen({ route, navigation }) {
                   </Center>
                 </Stack>
               </Center>
-              <Center mt={createMargin()}>
+              <Center mt={1}>
 
                 <Stack
                   borderColor="#b2c2d1"
@@ -629,23 +629,32 @@ export default function TabOneScreen({ route, navigation }) {
                     </Box>
                   </TouchableOpacity>
 
-                  <HStack mt="2" space={2}>
-                    <TouchableOpacity style={{ flex: 1 }} onPress={() => { navigation.navigate('History') }}>
-                      <Box style={styles.quickActionMini}>
-                        {value?.newTransaction ? (
-                          <Box position="absolute" top="2" right="2" w="2.5" h="2.5" rounded="full" bg="amber.400" />
-                        ) : null}
-                        <Text fontSize="xs" color="coolGray.500" textAlign="center">Activity</Text>
-                        <Heading size="sm" color="coolGray.800" mt="1" textAlign="center">Transactions</Heading>
-                      </Box>
-                    </TouchableOpacity>
-                    <TouchableOpacity style={{ flex: 1 }} onPress={() => { navigation.navigate('Purchases') }}>
-                      <Box style={styles.quickActionMini}>
-                        <Text fontSize="xs" color="coolGray.500" textAlign="center">Rewards</Text>
-                        <Heading size="sm" color="coolGray.800" mt="1" textAlign="center">Purchases</Heading>
-                      </Box>
-                    </TouchableOpacity>
-                  </HStack>
+                  <TouchableOpacity onPress={() => { navigation.navigate('History') }}>
+                    <Box style={styles.quickActionMini}>
+                      {value?.newTransaction ? (
+                        <Box position="absolute" top="2" right="2" w="2.5" h="2.5" rounded="full" bg="amber.400" />
+                      ) : null}
+                      <HStack alignItems="center" justifyContent="space-between">
+                        <VStack>
+                          <Text fontSize="2xs" color="coolGray.500">Activity</Text>
+                          <Heading size="sm" color="coolGray.800" mt="0.5">Transactions</Heading>
+                        </VStack>
+                        <Text fontSize="xl">→</Text>
+                      </HStack>
+                    </Box>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity onPress={() => { navigation.navigate('Purchases') }}>
+                    <Box style={styles.quickActionMini}>
+                      <HStack alignItems="center" justifyContent="space-between">
+                        <VStack>
+                          <Text fontSize="2xs" color="coolGray.500">Rewards</Text>
+                          <Heading size="sm" color="coolGray.800" mt="0.5">Purchases</Heading>
+                        </VStack>
+                        <Text fontSize="xl">→</Text>
+                      </HStack>
+                    </Box>
+                  </TouchableOpacity>
                 </Stack>
               </Center>
 
@@ -923,13 +932,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     borderWidth: 1,
     borderColor: '#e5e7eb',
-    borderRadius: 10,
+    borderRadius: 12,
     paddingVertical: 8,
-    paddingHorizontal: 8,
-    minHeight: 62,
+    paddingHorizontal: 10,
+    minHeight: 58,
     justifyContent: 'center',
-    alignItems: 'center',
     position: 'relative',
+    marginTop: 6,
   },
   balanceValue: {
     color: "#ffcc00",
