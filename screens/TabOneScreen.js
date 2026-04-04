@@ -581,13 +581,13 @@ export default function TabOneScreen({ route, navigation }) {
                   borderWidth={1}
                   style={{ borderRadius: 14, backgroundColor: 'rgba(255,255,255, 0.95)' }}
                   px={2}
-                  py={1.5}
+                  py={1}
                   mt={0}
                   shadow={9}
                 >
-                  <Heading size="2xs" color="coolGray.700" mb="1">Quick Actions</Heading>
+                  <Heading size="2xs" color="coolGray.700" mb="0">Quick Actions</Heading>
 
-                  <TouchableOpacity onPress={() => { navigation.navigate('Send') }}>
+                  <TouchableOpacity style={{ marginTop: -4 }} onPress={() => { navigation.navigate('Send') }}>
                     <Box style={styles.quickActionPrimary}>
                       <HStack alignItems="center" justifyContent="space-between">
                         <VStack>
