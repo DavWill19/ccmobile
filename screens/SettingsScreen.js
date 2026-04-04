@@ -76,6 +76,7 @@ function Example(value, setValue) {
     const [showSelfBudgetModal, setShowSelfBudgetModal] = useState(false);
     const [isSavingAccountTool, setIsSavingAccountTool] = useState(false);
     const accountToolLockRef = useRef(false);
+    const [propsStats, setPropsStats] = useState({ lifetime: 0, month: 0 });
 
     // async function getValueFor(key) {
     //     let result = await SecureStore.getItemAsync(key);
@@ -325,6 +326,33 @@ function Example(value, setValue) {
             loadAdminUsers();
         }
     }, [value?.admin, value?.portalId, token]);
+
+    useEffect(() => {
+        async function loadPropsTotals() {
+            if (!value?.portalId || !value?._id) return;
+            try {
+                const res = await fetch(apiUrl(`/props/totals/${value.portalId}`), {
+                    method: 'GET',
+                    headers: {
+                        authorization: token ? `bearer ${token}` : 'jwt',
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await res.json();
+                if (!res.ok || !data?.success) return;
+                const row = (data.leaderboard || []).find((r) => String(r.userId) === String(value._id));
+                setPropsStats({
+                    lifetime: Number(row?.lifetime || 0),
+                    month: Number(row?.month || 0),
+                });
+            } catch (err) {
+                // Silent fallback when props API is unavailable.
+            }
+        }
+
+        loadPropsTotals();
+    }, [value?._id, value?.portalId, token]);
 
     const filteredAdminUsers = useMemo(() => {
         const q = adminSearch.trim().toLowerCase();
@@ -721,13 +749,35 @@ function Example(value, setValue) {
                     ) : null}
                     <HStack space={2}>
                         <Heading size="sm" ml="-1">
-                            Budget:
+                            Props (This Month):
                         </Heading>
                         <Heading size="sm" >
-                            {coinLabel(value?.budgetAmount || 0)}
+                            {propsStats.month}
                         </Heading>
                     </HStack>
                     <Divider />
+                    <HStack space={2}>
+                        <Heading size="sm" ml="-1">
+                            Props (Lifetime):
+                        </Heading>
+                        <Heading size="sm" >
+                            {propsStats.lifetime}
+                        </Heading>
+                    </HStack>
+                    <Divider />
+                    {value.admin ? (
+                        <>
+                            <HStack space={2}>
+                                <Heading size="sm" ml="-1">
+                                    Budget:
+                                </Heading>
+                                <Heading size="sm" >
+                                    {coinLabel(value?.budgetAmount || 0)}
+                                </Heading>
+                            </HStack>
+                            <Divider />
+                        </>
+                    ) : null}
 
                     <Box mt="2" p="3" borderWidth="1" borderColor="gray.300" borderRadius="12" bg="white">
                         <Heading size="sm" mb="3" color="gray.700">My Account Tools</Heading>
