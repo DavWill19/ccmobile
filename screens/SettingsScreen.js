@@ -759,15 +759,13 @@ function Example(value, setValue) {
                             <Divider />
                         </>
                     ) : null}
-                    <HStack space={2} alignItems="center" justifyContent="space-between">
-                        <HStack space={2} alignItems="center">
-                            <Heading size="sm" ml="-1">
-                                Props (Lifetime):
-                            </Heading>
-                            <Heading size="sm" >
-                                {propsStats.lifetime}
-                            </Heading>
-                        </HStack>
+                    <HStack space={2} alignItems="center" flexWrap="wrap">
+                        <Heading size="sm" ml="-1">
+                            Props (Lifetime):
+                        </Heading>
+                        <Heading size="sm" >
+                            {propsStats.lifetime}
+                        </Heading>
                         <TouchableOpacity onPress={() => setShowPropsModal(true)}>
                             <Badge colorScheme={propsTier.colorScheme} rounded="full" px="2.5" py="1">
                                 <Text fontSize="xs" fontWeight="700">{propsTier.emoji} {propsTier.label}</Text>
