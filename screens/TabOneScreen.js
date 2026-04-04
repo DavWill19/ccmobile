@@ -570,7 +570,27 @@ export default function TabOneScreen({ route, navigation }) {
                     <Image shadow={7} style={styles.creditlogo} alt="logo" source={require('../assets/images/creditcardlogo.png')} />
                   </View>
                 </Center>
+
               </PresenceTransition>
+
+              <Center mb={5}>
+                <Stack>
+                  <Center mt={createMargin()}>
+                    <Heading mt={1} size="lg" color="#282A3A">Balance:</Heading>
+                  </Center>
+                  <Center>
+                    <HStack shadow={3} style={styles.button} alignItems="center">
+                      <expoImage.Image
+                        source={require('../assets/images/coinIcon2.gif')} // Make sure to provide the correct path to your GIF
+                        contentFit="contain"
+                        style={styles.coin2}
+
+                      />
+                      <Text shadow={1} style={styles.balanceValue}>{superUser(value, value.balance)}</Text>
+                    </HStack>
+                  </Center>
+                </Stack>
+              </Center>
               <Center mt={createMargin()}>
 
                 <Stack
@@ -626,24 +646,6 @@ export default function TabOneScreen({ route, navigation }) {
                       </Box>
                     </TouchableOpacity>
                   </HStack>
-                </Stack>
-              </Center>
-              <Center mb={5}>
-                <Stack>
-                  <Center mt={createMargin()}>
-                    <Heading mt={1} size="lg" color="#282A3A">Balance:</Heading>
-                  </Center>
-                  <Center>
-                    <HStack shadow={3} style={styles.button} alignItems="center">
-                      <expoImage.Image
-                        source={require('../assets/images/coinIcon2.gif')} // Make sure to provide the correct path to your GIF
-                        contentFit="contain"
-                        style={styles.coin2}
-
-                      />
-                      <Text shadow={1} style={styles.balanceValue}>{superUser(value, value.balance)}</Text>
-                    </HStack>
-                  </Center>
                 </Stack>
               </Center>
 
