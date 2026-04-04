@@ -3,9 +3,7 @@ import {
   Alert,
   ImageBackground,
   KeyboardAvoidingView,
-  Modal,
   Platform,
-  Pressable,
   StyleSheet,
   TextInput,
   TouchableOpacity,
@@ -154,11 +152,7 @@ export default function PropsScreen() {
       return;
     }
 
-    sendPush(
-      recipient.pushToken,
-      "You got Props!",
-      `${senderName} sent you Props for: ${selectedReason}`
-    );
+    sendPush(recipient.pushToken, "You got Props!", `${senderName} sent you Props for: ${selectedReason}`);
 
     setMessage("");
     Alert.alert("Props sent 🎉", `Nice — ${recipientName} got your Props.`);
@@ -174,27 +168,94 @@ export default function PropsScreen() {
       </HStack>
 
       <ImageBackground imageStyle={{ opacity: 0.15 }} style={styles.image} source={require("../assets/images/splashbg2.png")} resizeMode="cover">
-        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
+        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }}>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
             <Box style={styles.card}>
               <VStack space={4}>
                 <Text bold color="coolGray.700">To</Text>
-                <TouchableOpacity onPress={() => setShowUserSelect(true)}>
+                <TouchableOpacity onPress={() => setShowUserSelect((v) => !v)}>
                   <Box style={styles.selector}>
                     <Text color={recipient ? "coolGray.800" : "coolGray.400"}>
                       {recipient ? `${recipient.firstname || ""} ${recipient.lastname || ""}`.trim() : "Select teammate"}
                     </Text>
-                    <Ionicons name="chevron-down" size={18} color="#4b5563" />
+                    <Ionicons name={showUserSelect ? "chevron-up" : "chevron-down"} size={18} color="#4b5563" />
                   </Box>
                 </TouchableOpacity>
 
+                {showUserSelect && (
+                  <Box style={styles.dropdown}>
+                    <Box style={styles.searchWrap}>
+                      <Ionicons name="search" size={16} color="#6b7280" />
+                      <TextInput
+                        style={styles.searchInput}
+                        value={userSearch}
+                        onChangeText={setUserSearch}
+                        placeholder="Search teammate..."
+                        placeholderTextColor="#9ca3af"
+                      />
+                    </Box>
+
+                    <ScrollView style={styles.optionsList} keyboardShouldPersistTaps="handled" nestedScrollEnabled>
+                      <VStack space={2} mt={2}>
+                        {filteredUsers.map((u) => {
+                          const fullName = `${u.firstname || ""} ${u.lastname || ""}`.trim();
+                          const isActive = u._id === selectedUserId;
+                          return (
+                            <TouchableOpacity
+                              key={u._id}
+                              onPress={() => {
+                                setSelectedUserId(u._id);
+                                setShowUserSelect(false);
+                              }}
+                            >
+                              <Box borderWidth={1} borderColor={isActive ? "cyan.500" : "coolGray.200"} bg={isActive ? "cyan.50" : "white"} borderRadius={8} p={3}>
+                                <Text color="coolGray.800">{fullName || u.username}</Text>
+                              </Box>
+                            </TouchableOpacity>
+                          );
+                        })}
+                        {filteredUsers.length === 0 && (
+                          <Center py={4}>
+                            <Text color="coolGray.500">No teammate matches that search.</Text>
+                          </Center>
+                        )}
+                      </VStack>
+                    </ScrollView>
+                  </Box>
+                )}
+
                 <Text bold color="coolGray.700">Reason</Text>
-                <TouchableOpacity onPress={() => setShowReasonSelect(true)}>
+                <TouchableOpacity onPress={() => setShowReasonSelect((v) => !v)}>
                   <Box style={styles.selector}>
                     <Text color="coolGray.800">{selectedReason || "Select reason"}</Text>
-                    <Ionicons name="chevron-down" size={18} color="#4b5563" />
+                    <Ionicons name={showReasonSelect ? "chevron-up" : "chevron-down"} size={18} color="#4b5563" />
                   </Box>
                 </TouchableOpacity>
+
+                {showReasonSelect && (
+                  <Box style={styles.dropdown}>
+                    <ScrollView style={styles.reasonList} keyboardShouldPersistTaps="handled" nestedScrollEnabled>
+                      <VStack space={2}>
+                        {PROP_REASONS.map((reason) => {
+                          const isActive = reason === selectedReason;
+                          return (
+                            <TouchableOpacity
+                              key={reason}
+                              onPress={() => {
+                                setSelectedReason(reason);
+                                setShowReasonSelect(false);
+                              }}
+                            >
+                              <Box borderWidth={1} borderColor={isActive ? "cyan.500" : "coolGray.200"} bg={isActive ? "cyan.50" : "white"} borderRadius={8} p={3}>
+                                <Text color="coolGray.800">{reason}</Text>
+                              </Box>
+                            </TouchableOpacity>
+                          );
+                        })}
+                      </VStack>
+                    </ScrollView>
+                  </Box>
+                )}
 
                 <HStack justifyContent="space-between" alignItems="center">
                   <Text bold color="coolGray.700">Message (optional)</Text>
@@ -222,101 +283,8 @@ export default function PropsScreen() {
           </ScrollView>
         </KeyboardAvoidingView>
       </ImageBackground>
-
-      <Modal visible={showUserSelect} transparent animationType="slide" onRequestClose={() => setShowUserSelect(false)}>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
-          keyboardVerticalOffset={Platform.OS === "ios" ? 16 : 0}
-          style={styles.modalRoot}
-        >
-          <ViewOverlay onPress={() => setShowUserSelect(false)} />
-          <Box style={styles.modalCard}>
-            <HStack justifyContent="space-between" alignItems="center" mb={2}>
-              <Heading size="md">Select teammate</Heading>
-              <TouchableOpacity onPress={() => setShowUserSelect(false)}>
-                <Ionicons name="close" size={24} color="#111827" />
-              </TouchableOpacity>
-            </HStack>
-
-            <Box style={styles.searchWrap}>
-              <Ionicons name="search" size={16} color="#6b7280" />
-              <TextInput
-                style={styles.searchInput}
-                value={userSearch}
-                onChangeText={setUserSearch}
-                placeholder="Search teammate..."
-                placeholderTextColor="#9ca3af"
-              />
-            </Box>
-
-            <ScrollView style={{ maxHeight: 300 }} keyboardShouldPersistTaps="handled">
-              <VStack space={2} mt={2}>
-                {filteredUsers.map((u) => {
-                  const fullName = `${u.firstname || ""} ${u.lastname || ""}`.trim();
-                  const isActive = u._id === selectedUserId;
-                  return (
-                    <TouchableOpacity
-                      key={u._id}
-                      onPress={() => {
-                        setSelectedUserId(u._id);
-                        setShowUserSelect(false);
-                      }}
-                    >
-                      <Box borderWidth={1} borderColor={isActive ? "cyan.500" : "coolGray.200"} bg={isActive ? "cyan.50" : "white"} borderRadius={8} p={3}>
-                        <Text color="coolGray.800">{fullName || u.username}</Text>
-                      </Box>
-                    </TouchableOpacity>
-                  );
-                })}
-                {filteredUsers.length === 0 && (
-                  <Center py={4}>
-                    <Text color="coolGray.500">No teammate matches that search.</Text>
-                  </Center>
-                )}
-              </VStack>
-            </ScrollView>
-          </Box>
-        </KeyboardAvoidingView>
-      </Modal>
-
-      <Modal visible={showReasonSelect} transparent animationType="slide" onRequestClose={() => setShowReasonSelect(false)}>
-        <ViewOverlay onPress={() => setShowReasonSelect(false)} />
-        <Box style={styles.modalCard}>
-          <HStack justifyContent="space-between" alignItems="center" mb={2}>
-            <Heading size="md">Select reason</Heading>
-            <TouchableOpacity onPress={() => setShowReasonSelect(false)}>
-              <Ionicons name="close" size={24} color="#111827" />
-            </TouchableOpacity>
-          </HStack>
-
-          <ScrollView style={{ maxHeight: 320 }} keyboardShouldPersistTaps="handled">
-            <VStack space={2} mt={2}>
-              {PROP_REASONS.map((reason) => {
-                const isActive = reason === selectedReason;
-                return (
-                  <TouchableOpacity
-                    key={reason}
-                    onPress={() => {
-                      setSelectedReason(reason);
-                      setShowReasonSelect(false);
-                    }}
-                  >
-                    <Box borderWidth={1} borderColor={isActive ? "cyan.500" : "coolGray.200"} bg={isActive ? "cyan.50" : "white"} borderRadius={8} p={3}>
-                      <Text color="coolGray.800">{reason}</Text>
-                    </Box>
-                  </TouchableOpacity>
-                );
-              })}
-            </VStack>
-          </ScrollView>
-        </Box>
-      </Modal>
     </NativeBaseProvider>
   );
-}
-
-function ViewOverlay({ onPress }) {
-  return <Pressable style={styles.overlay} onPress={onPress} />;
 }
 
 const styles = StyleSheet.create({
@@ -346,24 +314,19 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
   },
-  modalRoot: {
-    flex: 1,
-  },
-  overlay: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.3)",
-  },
-  modalCard: {
-    position: "absolute",
-    left: 12,
-    right: 12,
-    bottom: 12,
-    backgroundColor: "#fff",
-    borderRadius: 14,
+  dropdown: {
     borderWidth: 1,
     borderColor: "#e5e7eb",
-    padding: 12,
-    maxHeight: "75%",
+    borderRadius: 10,
+    backgroundColor: "#fff",
+    padding: 10,
+    marginTop: -4,
+  },
+  optionsList: {
+    maxHeight: 220,
+  },
+  reasonList: {
+    maxHeight: 180,
   },
   searchWrap: {
     borderWidth: 1,
