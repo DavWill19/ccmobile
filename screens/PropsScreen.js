@@ -132,23 +132,48 @@ export default function PropsScreen() {
 
     const senderName = `${value.firstname || ""} ${value.lastname || ""}`.trim();
     const recipientName = `${recipient.firstname || ""} ${recipient.lastname || ""}`.trim();
-
     const detail = message.trim();
-    const title = `👏 Props for ${recipientName}`;
-    const description = detail
-      ? `${senderName} sent Props to ${recipientName}\n\n${selectedReason}\n\n“${detail}”`
-      : `${senderName} sent Props to ${recipientName}\n\n${selectedReason}`;
 
-    const result = await safeApi(`/announcements`, {
+    const propsResult = await safeApi(`/props`, {
       method: "POST",
       token,
       authScheme: "bearer",
       body: {
-        title,
-        description,
         portalId: value.portalId,
+        fromUserId: value._id,
+        toUserId: recipient._id,
+        reason: selectedReason,
+        message: detail,
       },
     });
+
+    let result = propsResult;
+
+    if (!propsResult.ok) {
+      const title = `Props for ${recipientName}`;
+      const description = detail
+        ? `${senderName} sent Props to ${recipientName}\n\n${selectedReason}\n\n"${detail}"`
+        : `${senderName} sent Props to ${recipientName}\n\n${selectedReason}`;
+
+      result = await safeApi(`/announcements`, {
+        method: "POST",
+        token,
+        authScheme: "bearer",
+        body: {
+          title,
+          description,
+          portalId: value.portalId,
+        },
+      });
+
+      if (result.ok) {
+        sendPush(
+          recipient.pushToken,
+          "You got Props!",
+          detail ? `${senderName} • ${selectedReason} • "${detail}"` : `${senderName} • ${selectedReason}`
+        );
+      }
+    }
 
     setIsSubmitting(false);
 
@@ -156,14 +181,6 @@ export default function PropsScreen() {
       Alert.alert("Could not send Props", getErrorMessage(result.error, "Please try again."));
       return;
     }
-
-    sendPush(
-      recipient.pushToken,
-      "👏 You got Props!",
-      detail
-        ? `${senderName} • ${selectedReason} • "${detail}"`
-        : `${senderName} • ${selectedReason}`
-    );
 
     setMessage("");
     Alert.alert("Props sent 🎉", `Nice — ${recipientName} got your Props.`);
