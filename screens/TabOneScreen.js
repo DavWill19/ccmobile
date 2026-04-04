@@ -586,8 +586,6 @@ export default function TabOneScreen({ route, navigation }) {
                   shadow={9}
                   space={0}
                 >
-                  <Text fontSize="2xs" color="coolGray.700" mb="0" mt="0">Quick Actions</Text>
-
                   <TouchableOpacity style={{ marginTop: 0 }} onPress={() => { navigation.navigate('Send') }}>
                     <Box style={styles.quickActionPrimary}>
                       <HStack alignItems="center" justifyContent="space-between">
@@ -807,12 +805,14 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
     marginBottom: "-15%",
     marginTop: "-15%",
+    transform: [{ translateY: -10 }],
   },
   button: {
     backgroundColor: '#ffffff',
     borderColor: "#e6e6e6",
     borderWidth: 1,
     position: 'relative',
+    marginTop: -10,
     borderTopRightRadius: 40,
     borderTopLeftRadius: 40,
     borderBottomRightRadius: 40,
