@@ -175,6 +175,13 @@ export default function PropsScreen() {
       <ImageBackground imageStyle={{ opacity: 0.15 }} style={styles.image} source={require("../assets/images/splashbg2.png")} resizeMode="cover">
         <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+            <Box style={styles.heroCard}>
+              <Heading size="md" color="coolGray.800">Recognize great work</Heading>
+              <Text mt="1" color="coolGray.600" fontSize="sm">
+                Send Props to teammates who stepped up. Pick a reason, add a short note, and celebrate wins.
+              </Text>
+            </Box>
+
             <Box style={styles.card}>
               <VStack space={4}>
                 <Text bold color="coolGray.700">To</Text>
@@ -306,6 +313,14 @@ const styles = StyleSheet.create({
   content: {
     padding: 16,
     paddingBottom: 32,
+  },
+  heroCard: {
+    backgroundColor: "rgba(255,255,255,0.95)",
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#d1d5db",
+    padding: 14,
+    marginBottom: 10,
   },
   card: {
     backgroundColor: "rgba(255,255,255,0.95)",
