@@ -1,5 +1,5 @@
 import { StyleSheet, ScrollView, ImageBackground, Image, Alert, Form, TouchableOpacity, Linking, TextInput, Switch, KeyboardAvoidingView, Platform } from "react-native";
-import { NativeBaseProvider, View, Center, Text, Box, Heading, Header, Divider, Stack, HStack, AspectRatio, Button, Modal, Badge } from 'native-base';
+import { NativeBaseProvider, View, Center, Text, Box, Heading, Header, Divider, Stack, HStack, VStack, AspectRatio, Button, Modal, Badge } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import posts from './sample2';
 import { useNavigation } from '@react-navigation/native';
