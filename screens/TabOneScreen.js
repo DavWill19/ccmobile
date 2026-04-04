@@ -555,8 +555,8 @@ export default function TabOneScreen({ route, navigation }) {
                   duration: 450
                 }
               }}>
-                <Center mt={createMargin() - 3} mb={2}>
-                  <View mt={createMargin() - 3} shadow={7}>
+                <Center mt={createMargin() - 4} mb={2}>
+                  <View mt={createMargin() - 4} shadow={7}>
                     <Image
                       shadow={7}
                       height={createHeight()}
@@ -766,7 +766,6 @@ function getLatestHeaderBadgeIcon(value) {
 
 function AppBar(value, badgeMetrics) {
   const latestBadgeIcon = getLatestHeaderBadgeIcon(value);
-  const propsLifetime = Number(badgeMetrics?.propsLifetime || 0);
 
   return (
     <>
@@ -776,13 +775,7 @@ function AppBar(value, badgeMetrics) {
           <Image alt="logo" style={styles.coin} source={require('../assets/images/crewcoinlogo.png')} />
         </HStack>
         <VStack alignItems="flex-end" maxW="55%">
-          <HStack space="1" alignItems="center" justifyContent="flex-end">
-            {propsLifetime > 0 ? (
-              <Badge colorScheme="info" rounded="full" px="2" py="0.5">
-                <Text fontSize="xs" fontWeight="700" color="info.800">👏 {propsLifetime}</Text>
-              </Badge>
-            ) : null}
-            {latestBadgeIcon ? (
+          <HStack space="1" alignItems="center" justifyContent="flex-end">            {latestBadgeIcon ? (
               <Badge colorScheme="amber" rounded="full" px="2" py="0.5">
                 <Ionicons name={latestBadgeIcon} size={16} color="#0284c7" />
               </Badge>
@@ -927,7 +920,7 @@ const styles = StyleSheet.create({
     borderRadius: 11,
     paddingVertical: 7,
     paddingHorizontal: 10,
-    marginBottom: 1,
+    marginBottom: 5,
   },
   quickActionMiniBlue: {
     backgroundColor: '#eff6ff',
