@@ -1,6 +1,6 @@
 import { StyleSheet, ImageBackground, RefreshControl, View, Dimensions, Alert } from "react-native";
 import { LinearGradient } from 'expo-linear-gradient';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { NativeBaseProvider, Image, VStack, Stack, Box, Heading, Divider, Flex, HStack, Text, Center, PresenceTransition, Modal, Button, Badge } from 'native-base';
 import { useIsFocused } from '@react-navigation/native';
 import { useContext, useEffect, useCallback, useMemo } from "react";
@@ -638,7 +638,7 @@ export default function TabOneScreen({ route, navigation }) {
                     </Box>
                     <TouchableOpacity onPress={() => { navigation.navigate('Props') }}>
                       <HStack px="4" space={2}>
-                        <Ionicons name="hand-left-outline" size={28} color="#292A2A" />
+                        <MaterialCommunityIcons name="hand-fist" size={26} color="#292A2A" />
                         <Heading color="#292A2A" size="lg" mx="auto" my="auto">
                           Send Props
                         </Heading>
