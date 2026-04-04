@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useMemo, useState } from "react";
 import { Alert, ImageBackground, KeyboardAvoidingView, Platform, StyleSheet, TouchableOpacity } from "react-native";
-import { Box, Button, Center, Heading, HStack, NativeBaseProvider, ScrollView, Select, Text, TextArea, VStack } from "native-base";
+import { Box, Button, Center, Heading, HStack, NativeBaseProvider, ScrollView, Text, TextArea, VStack } from "native-base";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import * as SecureStore from "expo-secure-store";
@@ -152,11 +152,18 @@ export default function PropsScreen() {
             <Box style={styles.card}>
               <VStack space={4}>
                 <Text bold color="coolGray.700">To</Text>
-                <Select selectedValue={selectedUserId} onValueChange={(v) => setSelectedUserId(v)}>
-                  {users.map((u) => (
-                    <Select.Item key={u._id} label={`${u.firstname || ""} ${u.lastname || ""}`.trim()} value={u._id} />
-                  ))}
-                </Select>
+                <VStack space={2}>
+                  {users.map((u) => {
+                    const isActive = u._id === selectedUserId;
+                    return (
+                      <TouchableOpacity key={u._id} onPress={() => setSelectedUserId(u._id)}>
+                        <Box borderWidth={1} borderColor={isActive ? "cyan.500" : "coolGray.200"} bg={isActive ? "cyan.50" : "white"} borderRadius={8} p={3}>
+                          <Text color="coolGray.800">{`${u.firstname || ""} ${u.lastname || ""}`.trim()}</Text>
+                        </Box>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </VStack>
 
                 <Text bold color="coolGray.700">Reason</Text>
                 <VStack space={2}>
