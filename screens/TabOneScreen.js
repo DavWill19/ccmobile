@@ -555,8 +555,8 @@ export default function TabOneScreen({ route, navigation }) {
                   duration: 450
                 }
               }}>
-                <Center mt={createMargin() - 4} mb={2}>
-                  <View mt={createMargin() - 4} shadow={7}>
+                <Center mt={createMargin() - 5} mb={2}>
+                  <View mt={createMargin() - 5} shadow={7}>
                     <Image
                       shadow={7}
                       height={createHeight()}
@@ -573,16 +573,16 @@ export default function TabOneScreen({ route, navigation }) {
 
               </PresenceTransition>
 
-              <Center mt={-1}>
+              <Center mt={-1} mb={2}>
 
                 <Stack
                   borderColor="#b2c2d1"
                   width={"90%"}
                   borderWidth={1}
                   style={{ borderRadius: 14, backgroundColor: 'rgba(255,255,255, 0.95)' }}
-                  px={2}
-                  pt={1}
-                  pb={2}
+                  px={3}
+                  pt={3}
+                  pb={3}
                   mt={0}
                   shadow={9}
                   space={0}
@@ -642,7 +642,7 @@ export default function TabOneScreen({ route, navigation }) {
                 </Stack>
               </Center>
 
-              <Center mb={1} mt={3}>
+              <Center mb={2} mt={2}>
                 <Stack>
                   <Center>
                     <HStack shadow={3} style={styles.button} alignItems="center">
@@ -658,7 +658,7 @@ export default function TabOneScreen({ route, navigation }) {
                 </Stack>
               </Center>
 
-              <Center px={4}>
+              <Center px={4} mt={2} mb={2}>
                 <Box
                   width="95%"
                   borderWidth={1}
