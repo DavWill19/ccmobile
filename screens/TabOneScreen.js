@@ -573,139 +573,59 @@ export default function TabOneScreen({ route, navigation }) {
               </PresenceTransition>
               <Center mt={createMargin()}>
 
-                <Stack borderColor="#b2c2d1"
-                  width={"90%"}
+                <Stack
+                  borderColor="#b2c2d1"
+                  width={"92%"}
                   borderWidth={1}
-                  style={{ borderRadius: 16, backgroundColor: 'rgba(255,255,255, 0.92)' }}
-                  px={2}
-                  py={2}
+                  style={{ borderRadius: 18, backgroundColor: 'rgba(255,255,255, 0.94)' }}
+                  px={3}
+                  py={3}
                   mt={4}
-
-                  borderRadius={5}
                   shadow={9}
                 >
-                  <Divider />
+                  <Heading size="sm" color="coolGray.700" mb="2">Quick Actions</Heading>
 
-                  <Box
-                    p={createPadding()}
-                    shadow={3}
-                    rounded="lg"
-                    borderColor="blueGray.400"
-                    borderWidth="1"
-                    _dark={{
-                      borderColor: "lightBlue.500",
-                      backgroundColor: "lightBlue.500",
-                    }}
-                    _web={{
-                      shadow: 2,
-                      borderWidth: 0,
-                    }}
-                    _light={{
-                      backgroundColor: "lightBlue.500",
-                    }}
-                  >
-                    <Box>
-                    </Box>
-                    <TouchableOpacity onPress={() => { navigation.navigate('Send') }}>
-                      <HStack px="4" space={2} >
-                        <Text fontSize="2xl">🪙</Text>
-                        <Heading color="#292A2A" size="lg" mx="auto" my="auto">
-                          Send Crew Coins
-                        </Heading>
+                  <TouchableOpacity onPress={() => { navigation.navigate('Send') }}>
+                    <Box style={styles.quickActionPrimary}>
+                      <HStack alignItems="center" justifyContent="space-between">
+                        <VStack>
+                          <Heading size="md" color="coolGray.800">Reward Crew</Heading>
+                          <Text fontSize="xs" color="coolGray.600">Send Crew Coins to recognize great work</Text>
+                        </VStack>
+                        <Text fontSize="xl">→</Text>
                       </HStack>
-                    </TouchableOpacity>
-                  </Box>
-                  <Box
-                    p={createPadding()}
-                    shadow={3}
-                    mt={3}
-                    rounded="lg"
-                    borderColor="blueGray.400"
-                    borderWidth="1"
-                    _dark={{
-                      borderColor: "lightBlue.500",
-                      backgroundColor: "lightBlue.500",
-                    }}
-                    _web={{
-                      shadow: 2,
-                      borderWidth: 0,
-                    }}
-                    _light={{
-                      backgroundColor: "lightBlue.500",
-                    }}
-                  >
-                    <Box>
                     </Box>
-                    <TouchableOpacity onPress={() => { navigation.navigate('Props') }}>
-                      <HStack px="4" space={2}>
-                        <Text fontSize="2xl">🤜🤛</Text>
-                        <Heading color="#292A2A" size="lg" mx="auto" my="auto">
-                          Send Props
-                        </Heading>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity onPress={() => { navigation.navigate('Props') }}>
+                    <Box style={styles.quickActionPrimaryAlt}>
+                      <HStack alignItems="center" justifyContent="space-between">
+                        <VStack>
+                          <Heading size="md" color="coolGray.800">Give Props</Heading>
+                          <Text fontSize="xs" color="coolGray.600">Recognize a teammate with a quick shoutout</Text>
+                        </VStack>
+                        <Text fontSize="xl">→</Text>
                       </HStack>
-                    </TouchableOpacity>
-                  </Box>
-                  <Box
-                    p={createPadding()}
-                    shadow={3}
-                    mt={3}
-                    rounded="lg"
-                    borderColor="blueGray.400"
-                    borderWidth="1"
-                    _dark={{
-                      borderColor: "blueGray.600",
-                      backgroundColor: "blueGray.700",
-                    }}
-                    _web={{
-                      shadow: 2,
-                      borderWidth: 0,
-                    }}
-                    _light={{
-                      backgroundColor: "lightBlue.500",
-                    }}
-                  >
-                    <Box>
                     </Box>
-                    <TouchableOpacity onPress={() => { navigation.navigate('History') }}>
-                      <HStack px="4" space={2}>
-                        <Text fontSize="2xl">📜</Text>
-                        <Heading color="#292A2A" size="lg" mx="auto" my="auto">
-                          My Transactions
-                        </Heading>
-                        {alertNew(value.newTransaction)}
-                      </HStack>
+                  </TouchableOpacity>
+
+                  <HStack mt="2" space={2}>
+                    <TouchableOpacity style={{ flex: 1 }} onPress={() => { navigation.navigate('History') }}>
+                      <Box style={styles.quickActionMini}>
+                        <Text fontSize="xs" color="coolGray.500">Activity</Text>
+                        <HStack alignItems="center" justifyContent="space-between" mt="1">
+                          <Heading size="sm" color="coolGray.800">Transactions</Heading>
+                          {alertNew(value.newTransaction)}
+                        </HStack>
+                      </Box>
                     </TouchableOpacity>
-                  </Box>
-                  <Box
-                    p={createPadding()}
-                    shadow={3}
-                    mt={3}
-                    rounded="lg"
-                    borderColor="blueGray.400"
-                    borderWidth="1"
-                    _dark={{
-                      borderColor: "lightBlue.500",
-                      backgroundColor: "lightBlue.500",
-                    }}
-                    _web={{
-                      shadow: 2,
-                      borderWidth: 0,
-                    }}
-                    _light={{
-                      backgroundColor: "lightBlue.500",
-                    }}
-                  >
-                    <Box>
-                    </Box>
-                    <TouchableOpacity onPress={() => { navigation.navigate('Purchases') }}>
-                      <HStack space={2} px="4">
-                        <Text fontSize="2xl">🛍️</Text>
-                        <Heading color="#292A2A" size="lg" mx="auto" my="auto">
-                          Purchases
-                        </Heading>
-                      </HStack>
+                    <TouchableOpacity style={{ flex: 1 }} onPress={() => { navigation.navigate('Purchases') }}>
+                      <Box style={styles.quickActionMini}>
+                        <Text fontSize="xs" color="coolGray.500">Rewards</Text>
+                        <Heading size="sm" color="coolGray.800" mt="1">Purchases</Heading>
+                      </Box>
                     </TouchableOpacity>
-                  </Box>
+                  </HStack>
                 </Stack>
               </Center>
               <Center mb={5}>
@@ -978,6 +898,33 @@ const styles = StyleSheet.create({
     marginTop: 0,
     marginRight: 8,
     position: 'relative',
+  },
+  quickActionPrimary: {
+    backgroundColor: '#eef6ff',
+    borderWidth: 1,
+    borderColor: '#cfe3ff',
+    borderRadius: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    marginBottom: 10,
+  },
+  quickActionPrimaryAlt: {
+    backgroundColor: '#eefbf5',
+    borderWidth: 1,
+    borderColor: '#cdeedb',
+    borderRadius: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    marginBottom: 2,
+  },
+  quickActionMini: {
+    backgroundColor: '#ffffff',
+    borderWidth: 1,
+    borderColor: '#e5e7eb',
+    borderRadius: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    minHeight: 72,
   },
   balanceValue: {
     color: "#ffcc00",
