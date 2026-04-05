@@ -633,7 +633,7 @@ export default function TabOneScreen({ route, navigation }) {
                   shadow={9}
                   space={0}
                 >
-                  <Text fontSize="2xs" color="coolGray.700" mb="0" mt="0">Quick Actions</Text>
+                  <Heading fontSize="sm" color="coolGray.900" mb="2" mt="-1">Quick Actions</Heading>
 
                   <TouchableOpacity style={{ marginTop: 0 }} onPress={() => { navigation.navigate('Send') }}>
                     <Box style={styles.quickActionPrimary}>
