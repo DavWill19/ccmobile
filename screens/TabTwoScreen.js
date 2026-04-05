@@ -998,7 +998,7 @@ export default function TabTwoScreen() {
                   <Text fontSize={13} mt="1" color="#6E6C6C" ml="1">{views(item)}</Text>
                 </TouchableOpacity>
               </HStack>
-            </Box>;
+            </Box>
           }}
           ListHeaderComponent={<Post />}
           keyExtractor={(item, idx) => item?._id || `${item?.updatedAt || 'post'}-${idx}`}
