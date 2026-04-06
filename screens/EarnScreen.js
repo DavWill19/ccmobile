@@ -494,7 +494,7 @@ export default function EarnScreen() {
                 return (
                 <Box key={task._id || task.id} p="3" borderWidth="1" borderColor="gray.200" borderRadius="10" bg="white">
                   <HStack justifyContent="space-between" alignItems="center" flexWrap="nowrap">
-                    <Text fontWeight="700" flex={1} noOfLines={1} pr="2">{task.title}</Text>
+                    <Text fontWeight="700" flex={1} pr="2">{task.title}</Text>
                     <Badge colorScheme="cyan" rounded="md" ml="2" flexShrink={0}>+{task.coins} coins</Badge>
                   </HStack>
                   <VStack mt="1" space={1}>
