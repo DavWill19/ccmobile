@@ -357,78 +357,94 @@ export default function SendScreen() {
                         return;
                     }
 
-                    fetch(apiUrl(`/crewuser/send/${userId}`), {
-                        method: "PUT",
-                        headers: {
-                            authorization: `bearer ${token}`,
-                            Accept: "application/json",
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({
-                            "coinincrease": coinincrease,
-                            "transactionType": isDeduction ? "deduction" : "reward",
-                            "balance": secondAmount,
-                            "balance2": amount,
-                            "history": {
-                                "date": new Date(),
-                                "action": isDeduction ? "Deducted" : "Received",
-                                "amount": coinincrease,
-                                "balance": amount,
-                                "comments": comment,
-                                "who": `from ${value.firstname} ${value.lastname}`
+                    const submitTransaction = () => {
+                        fetch(apiUrl(`/crewuser/send/${userId}`), {
+                            method: "PUT",
+                            headers: {
+                                authorization: `bearer ${token}`,
+                                Accept: "application/json",
+                                "Content-Type": "application/json",
                             },
-                            "history2": {
-                                "date": new Date(),
-                                "action": isDeduction ? "Deducted" : "Sent",
-                                "amount": coinincrease,
+                            body: JSON.stringify({
+                                "coinincrease": coinincrease,
+                                "transactionType": isDeduction ? "deduction" : "reward",
                                 "balance": secondAmount,
-                                "comments": comment,
-                                "who": isDeduction ? `from ${user.firstname} ${user.lastname}` : `to ${user.firstname} ${user.lastname}`
-                            },
-                            "userId": value._id,
-                        }),
-                    })
+                                "balance2": amount,
+                                "history": {
+                                    "date": new Date(),
+                                    "action": isDeduction ? "Deducted" : "Received",
+                                    "amount": coinincrease,
+                                    "balance": amount,
+                                    "comments": comment,
+                                    "who": `from ${value.firstname} ${value.lastname}`
+                                },
+                                "history2": {
+                                    "date": new Date(),
+                                    "action": isDeduction ? "Deducted" : "Sent",
+                                    "amount": coinincrease,
+                                    "balance": secondAmount,
+                                    "comments": comment,
+                                    "who": isDeduction ? `from ${user.firstname} ${user.lastname}` : `to ${user.firstname} ${user.lastname}`
+                                },
+                                "userId": value._id,
+                            }),
+                        })
 
-                        .then(res => res.json())
-                        .then(res => {
-                            if (res.success) {
-                                if (!isDeduction) {
-                                    const message = `${value.firstname} ${value.lastname} sent you ${coin(coinincrease)}!`;
-                                    triggerPushNotificationHandler(user.pushToken, `Cha-Ching!`, message);
+                            .then(res => res.json())
+                            .then(res => {
+                                if (res.success) {
+                                    if (!isDeduction) {
+                                        const message = `${value.firstname} ${value.lastname} sent you ${coin(coinincrease)}!`;
+                                        triggerPushNotificationHandler(user.pushToken, `Cha-Ching!`, message);
+                                    }
+
+                                    setData({ ...formData, [userId]: "", [userId + username]: 0 });
+                                    reload();
+                                    Alert.alert(
+                                        isDeduction ? "Deduction saved" : "Boom — sent!",
+                                        isDeduction
+                                            ? `Deducted ${coin(Math.abs(coinincrease))} from ${user.firstname + " " + user.lastname}.`
+                                            : `You sent ${coin(coinincrease)} to ${user.firstname + " " + user.lastname} 🙌`,
+                                        [
+                                            { text: "OK", onPress: () => console.log("OK Pressed") }
+                                        ]
+                                    );
+                                } else {
+                                    Alert.alert(
+                                        `${res?.message || 'Request failed'}`,
+                                        "Please check your internet connection and try again.",
+                                        [
+                                            { text: "OK", onPress: () => console.log("OK Pressed") }
+                                        ]
+                                    )
                                 }
-
-                                setData({ ...formData, [userId]: "", [userId + username]: 0 });
-                                reload();
+                            })
+                            .catch(err => {
                                 Alert.alert(
-                                    isDeduction ? "Deduction saved" : "Boom — sent!",
-                                    isDeduction
-                                        ? `Deducted ${coin(Math.abs(coinincrease))} from ${user.firstname + " " + user.lastname}.`
-                                        : `You sent ${coin(coinincrease)} to ${user.firstname + " " + user.lastname} 🙌`,
-                                    [
-                                        { text: "OK", onPress: () => console.log("OK Pressed") }
-                                    ]
-                                );
-                            } else {
-                                Alert.alert(
-                                    `${res?.message || 'Request failed'}`,
-                                    "Please check your internet connection and try again.",
+                                    "Heads up",
+                                    "Please log in again so we can keep going.",
                                     [
                                         { text: "OK", onPress: () => console.log("OK Pressed") }
                                     ]
                                 )
+                                navigation.navigate("Login");
                             }
-                        })
-                        .catch(err => {
-                            Alert.alert(
-                                "Heads up",
-                                "Please log in again so we can keep going.",
-                                [
-                                    { text: "OK", onPress: () => console.log("OK Pressed") }
-                                ]
-                            )
-                            navigation.navigate("Login");
-                        }
+                            );
+                    };
+
+                    if (isDeduction) {
+                        Alert.alert(
+                            "Confirm deduction",
+                            `Are you sure you want to deduct ${coin(Math.abs(coinincrease))} from ${user.firstname} ${user.lastname}?`,
+                            [
+                                { text: "Cancel", style: "cancel" },
+                                { text: "Deduct", style: "destructive", onPress: submitTransaction }
+                            ]
                         );
+                        return;
+                    }
+
+                    submitTransaction();
                 }
                 function startFunc(data) {
                     if (data == undefined) {
