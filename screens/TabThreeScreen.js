@@ -1319,16 +1319,38 @@ export default function TabThreeScreen() {
                     </Center>
                   </Box>
                   <Text mt="2">Item Title:</Text>
-                  <Input value={editForm.title} onChangeText={(value) => setEditForm((prev) => ({ ...prev, title: value }))} returnKeyType="next" />
+                  <TextInput
+                    style={styles.border}
+                    value={editForm.title}
+                    onChangeText={(value) => setEditForm((prev) => ({ ...prev, title: value }))}
+                    returnKeyType="next"
+                    placeholder="Item Title"
+                    placeholderTextColor="#6b7280"
+                  />
                   <Text mt="2">Item Description:</Text>
-                  <Input value={editForm.description} onChangeText={(value) => setEditForm((prev) => ({ ...prev, description: value }))} returnKeyType="next" />
+                  <TextInput
+                    style={styles.border}
+                    value={editForm.description}
+                    onChangeText={(value) => setEditForm((prev) => ({ ...prev, description: value }))}
+                    returnKeyType="next"
+                    placeholder="Item Description"
+                    placeholderTextColor="#6b7280"
+                  />
                   <Text mt="2">Item Cost:</Text>
-                  <Input value={editForm.cost} onChangeText={(value) => setEditForm((prev) => ({ ...prev, cost: value.replace(/[^0-9]/g, '') }))} keyboardType="number-pad" returnKeyType="done" />
+                  <TextInput
+                    style={styles.border}
+                    value={editForm.cost}
+                    onChangeText={(value) => setEditForm((prev) => ({ ...prev, cost: value.replace(/[^0-9]/g, '') }))}
+                    keyboardType="number-pad"
+                    returnKeyType="done"
+                    placeholder="Item Cost"
+                    placeholderTextColor="#6b7280"
+                  />
                   <Divider mt="3" />
                 </Modal.Body>
                 <Modal.Footer>
                   <Button.Group mt={5} space={2}>
-                    <Button variant="outline" colorScheme="blueGray" onPress={() => { setShowModal(false); }}>
+                    <Button backgroundColor="coolGray.200" _text={{ color: "coolGray.800" }} onPress={() => { setShowModal(false); }}>
                       Cancel
                     </Button>
                     <Button onPress={() => {
