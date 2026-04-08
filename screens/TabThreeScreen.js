@@ -1311,7 +1311,6 @@ export default function TabThreeScreen() {
             }>
             <Modal mx="auto" style={{ marginTop: '1%', width: "100%" }} isOpen={showModal} onClose={() => setShowModal(false)} avoidKeyboard>
               <Modal.Content style={{ marginTop: kbOffset }}>
-                <Modal.CloseButton />
                 <Modal.Header bg='muted.100'>{prizeData?.title || 'Edit Store Item'}</Modal.Header>
                 <Modal.Body>
                   <Box>
@@ -1600,6 +1599,7 @@ const styles = StyleSheet.create({
     marginRight: 5,
   }
 });
+
 
 
 
