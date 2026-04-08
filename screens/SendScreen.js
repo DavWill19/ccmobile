@@ -17,7 +17,6 @@ export default function SendScreen() {
     const [formData, setData] = React.useState({});
     const { value, setValue } = useContext(UserContext);
     const [isLoading, setIsLoading] = React.useState(true);
-    const [activeIndex, setActiveIndex] = React.useState(null);
     const [keyboardHeight, setKeyboardHeight] = React.useState(0);
 
     useEffect(() => {
@@ -36,25 +35,6 @@ export default function SendScreen() {
         hideSub?.remove?.();
       };
     }, []);
-
-    const toggleActive = (index) => {
-        setActiveIndex(index);
-      };
-      const toggleActiveStyles = (index) => {
-        if (index === activeIndex) {
-          return 'current__events__hot-price disabled';
-        } else {
-          return 'current__events__hot-price';
-        }
-      };
-    
-      const toggleActiveStylesBtns = (index) => {
-        if (index === activeIndex) {
-          return 'gray';
-        } else {
-          return 'blue';
-        }
-      };
     function Spinner() {
         if (isLoading) {
             return (
@@ -498,14 +478,11 @@ export default function SendScreen() {
                                         }} />
 
                                         <Button ml="3"
-                                        disabled={activeIndex === index}
-                                            backgroundColor={activeIndex === index ? "gray.300" : "cyan.500"}
+                                            disabled={isLoading}
+                                            backgroundColor={isLoading ? "gray.300" : "cyan.500"}
                                             onPress={() => {
-                                                toggleActive(index);
                                                 (handleReceive(navigation, user, formData, self, userId));
                                                 disabled = true;
-
-
                                             }}>Send</Button>
                                     </HStack>
                                 </HStack>
@@ -729,6 +706,7 @@ const styles = StyleSheet.create({
         marginLeft: 0,
     }
 });
+
 
 
 
