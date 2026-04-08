@@ -1,8 +1,8 @@
-import { StyleSheet, View, ImageBackground, Image, TouchableOpacity, Alert, KeyboardAvoidingView, RefreshControl, Platform } from "react-native";
+import { StyleSheet, View, ImageBackground, Image, TouchableOpacity, Alert, KeyboardAvoidingView, RefreshControl, Platform, Keyboard } from "react-native";
 import { NativeBaseProvider, PresenceTransition, Box, Input, Heading, Divider, Stack, HStack, Text, VStack, Center, Button, Modal, Spacer, Badge } from 'native-base';
 import { ScrollView, TextInput } from "react-native-gesture-handler";
 import prizes from './sample';
-import { useContext, useEffect, useMemo, useCallback, useState, useRef } from "react";
+import { useContext, useEffect, useMemo, useCallback, useState } from "react";
 import { UserContext } from "./UserContext";
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
@@ -33,6 +33,7 @@ export default function TabThreeScreen() {
   const [showModal, setShowModal] = useState(false);
   const [showModal2, setShowModal2] = useState(false);
   const [prizeData, setPrize] = useState({});
+  const [editForm, setEditForm] = useState({ _id: "", title: "", description: "", cost: "" });
   const [kbOffset, setKbOffset] = useState(0);
   const [disable, setDisable] = useState(false);
   const [myRequests, setMyRequests] = useState([]);
@@ -1226,7 +1227,7 @@ export default function TabThreeScreen() {
 
                       {value.admin ? (
                         <HStack space={2} alignItems="center">
-                          {editIcon(prize, setShowModal, setPrize)}
+                          {editIcon(prize, setShowModal, setPrize, setEditForm)}
                           {deleteButton(prize)}
                         </HStack>
                       ) : (
@@ -1243,10 +1244,10 @@ export default function TabThreeScreen() {
     )
   }
 
-  function editIcon(prize, setShowModal, setPrize) {
+  function editIcon(prize, setShowModal, setPrize, setEditForm) {
     if (value.admin) {
       return (
-        <Button py="2" px="3" size="sm" backgroundColor="cyan.500" onPress={() => { setPrize(prize); setShowModal(true) }}>
+        <Button py="2" px="3" size="sm" backgroundColor="cyan.500" onPress={() => { setPrize(prize); setEditForm({ _id: prize?._id || "", title: prize?.title || "", description: prize?.description || "", cost: String(prize?.cost ?? "") }); setShowModal(true) }}>
           <Ionicons name="create-outline" size={15} color="white" >
             <Text color="white"> Edit</Text>
           </Ionicons>
@@ -1292,48 +1293,6 @@ export default function TabThreeScreen() {
 
   }
 
-  function myTextInput() {
-    const titleRef = useRef("");
-    const descriptionRef = useRef("");
-    const costRef = useRef("");
-    const idRef = useRef("");
-
-    titleRef.current = prizeData.title;
-    descriptionRef.current = prizeData.description;
-    costRef.current = prizeData.cost;
-    idRef.current = prizeData._id;
-
-    return (
-      <>
-        <Box>
-          <Text>Item Title:</Text>
-          <Input defaultValue={prizeData.title} onChangeText={(value => titleRef.current = value)} />
-          <Text>Item Description:</Text>
-          <Input defaultValue={prizeData.description} onChangeText={(value) => descriptionRef.current = value} />
-          <Text>Item Cost:</Text>
-          <Input defaultValue={`${prizeData.cost}`} onChangeText={(value) => costRef.current = value.replace(/[^0-9]/g, '')} />
-        </Box>
-        <Modal.Footer>
-          <Button.Group mt={5} space={2}>
-
-            <Button variant="outline" colorScheme="blueGray" onPress={() => {
-              setShowModal(false);
-            }}>
-              Cancel
-            </Button>
-            <Button onPress={() => {
-              updatePrize({ title: titleRef.current, description: descriptionRef.current, cost: costRef.current, _id: idRef.current });
-              setShowModal(false);
-              console.log(prizeData)
-            }}>
-              Save
-            </Button>
-          </Button.Group>
-        </Modal.Footer>
-      </>
-    )
-  }
-
 
 
   return (
@@ -1350,21 +1309,38 @@ export default function TabThreeScreen() {
                 onRefresh={onRefresh}
               />
             }>
-            {/* {editModal(prizeData)} */}
-            <Modal mx="auto" style={{ marginTop: '1%', width: "100%" }} isOpen={showModal} onClose={() => setShowModal(false)}>
+            <Modal mx="auto" style={{ marginTop: '1%', width: "100%" }} isOpen={showModal} onClose={() => setShowModal(false)} avoidKeyboard>
               <Modal.Content style={{ marginTop: kbOffset }}>
-                <ScrollView>
-                  <Modal.Header bg='muted.100'>{prizeData.title}</Modal.Header>
-                  <Modal.Body>
-                    <Box>
-                      <Center>
-                        {postImageThumb(prizeData)}
-                      </Center>
-                    </Box>
-                    {myTextInput()}
-                    <Divider />
-                  </Modal.Body>
-                </ScrollView>
+                <Modal.CloseButton />
+                <Modal.Header bg='muted.100'>{prizeData?.title || 'Edit Store Item'}</Modal.Header>
+                <Modal.Body>
+                  <Box>
+                    <Center>
+                      {postImageThumb(prizeData)}
+                    </Center>
+                  </Box>
+                  <Text mt="2">Item Title:</Text>
+                  <Input value={editForm.title} onChangeText={(value) => setEditForm((prev) => ({ ...prev, title: value }))} returnKeyType="next" />
+                  <Text mt="2">Item Description:</Text>
+                  <Input value={editForm.description} onChangeText={(value) => setEditForm((prev) => ({ ...prev, description: value }))} returnKeyType="next" />
+                  <Text mt="2">Item Cost:</Text>
+                  <Input value={editForm.cost} onChangeText={(value) => setEditForm((prev) => ({ ...prev, cost: value.replace(/[^0-9]/g, '') }))} keyboardType="number-pad" returnKeyType="done" />
+                  <Divider mt="3" />
+                </Modal.Body>
+                <Modal.Footer>
+                  <Button.Group mt={5} space={2}>
+                    <Button variant="outline" colorScheme="blueGray" onPress={() => { setShowModal(false); }}>
+                      Cancel
+                    </Button>
+                    <Button onPress={() => {
+                      Keyboard.dismiss();
+                      updatePrize({ title: editForm.title, description: editForm.description, cost: editForm.cost, _id: editForm._id });
+                      setShowModal(false);
+                    }}>
+                      Save
+                    </Button>
+                  </Button.Group>
+                </Modal.Footer>
               </Modal.Content>
             </Modal>
             <Example prizes={prizes} />
