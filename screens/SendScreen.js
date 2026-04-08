@@ -304,7 +304,8 @@ export default function SendScreen() {
                 }
 
                 function handleReceive(navigation, user, formData, self, userId) {
-                    const coinincrease = formData[userId + username];
+                    const coinincrease = Number(formData[userId + username] || 0);
+                    const isDeduction = coinincrease < 0;
                     const amount = coinincrease + user.balance;
 
                     disabled = true;
@@ -317,115 +318,117 @@ export default function SendScreen() {
 
                     }
                     const comment = newComment();
-                    console.log(token);
                     setData({
                         ...formData,
                         [user._id + user.username]: coinincrease
                     })
-                    const secondAmount = value.balance - coinincrease;
-                    if (coinincrease > 0) {
-                        if (value.balance >= coinincrease) {
-                            if (coinincrease > 0) {
 
-                                fetch(apiUrl(`/crewuser/send/${userId}`), {
-                                    method: "PUT",
-                                    headers: {
-                                        //bearer token
-                                        authorization: `bearer ${token}`,
-                                        Accept: "application/json",
-                                        "Content-Type": "application/json",                                    },
-                                    body: JSON.stringify({
-                                        "coinincrease": coinincrease,
-                                        "balance": secondAmount,
-                                        "balance2": amount,
-                                        "history": {
-                                            "date": new Date(),
-                                            "action": "Received",
-                                            "amount": coinincrease,
-                                            "balance": amount,
-                                            "comments": comment,
-                                            "who": `from ${value.firstname} ${value.lastname}`
-                                        },
-                                        "history2": {
-                                            "date": new Date(),
-                                            "action": "Sent",
-                                            "amount": coinincrease,
-                                            "balance": secondAmount,
-                                            "comments": comment,
-                                            "who": `to ${user.firstname} ${user.lastname}`
-                                        },
-                                        "userId": value._id,
-                                    }),
-                                })
+                    if (isDeduction && !value.admin) {
+                        Alert.alert("Admin only", "Only admins can deduct coins.");
+                        return;
+                    }
 
-                                    .then(res => res.json())
-                                    .then(res => {
-                                        if (res.success) {
-                                            const message = `${value.firstname} ${value.lastname} sent you ${coin(coinincrease)}!`;
-                                            triggerPushNotificationHandler(user.pushToken, `Cha-Ching!`, message);
-                                            setData({ ...formData, [userId]: "", [userId + username]: coinincrease }),
-                                                reload()
-                                            Alert.alert(
-                                                "Boom — sent!",
-                                                `You sent ${coin(coinincrease)} to ${user.firstname + " " + user.lastname} 🙌`,
-                                                [
-                                                    {
-                                                        text: "Cancel",
-                                                        onPress: () => console.log("Cancel Pressed"),
-                                                        style: "cancel"
-                                                    },
-                                                    { text: "OK", onPress: () => console.log("OK Pressed") }
-                                                ]
-                                            );
-                                        } else {
-                                            Alert.alert(
-                                                `${err}`,
-                                                "Please check your internet connection and try again.",
-                                                [
+                    const secondAmount = isDeduction ? value.balance : value.balance - coinincrease;
 
-                                                    { text: "OK", onPress: () => console.log("OK Pressed") }
-                                                ]
-                                            )
-                                        }
-                                    })
-                                    .catch(err => {
-                                        Alert.alert(
-                                            "Heads up",
-                                            "Please log in again so we can keep going.",
-                                            [
-                                                { text: "OK", onPress: () => console.log("OK Pressed") }
-                                            ]
-                                        )
-                                        navigation.navigate("Login");
-                                    }
-                                    );
-                            } else {
-                                return null
-                            }
-                        }
-                        else {
-                            Alert.alert(
-                                "Almost there",
-                                `You need a few more Crew Coins first. Current balance: ${value.balance}`,
-                                [
-                                    {
-                                        text: "Cancel",
-                                        onPress: () => console.log("Cancel Pressed"),
-                                        style: "cancel"
-                                    },
-                                    { text: "OK", onPress: () => console.log("OK Pressed") }
-                                ]
-                            );
-                        }
-                    } else {
+                    if (coinincrease === 0) {
                         Alert.alert(
                             "Quick fix",
-                            `Enter the number of Crew Coins you want to send.`,
+                            `Enter a coin amount. Use negative values for deductions (admin only).`,
                             [
                                 { text: "OK", onPress: () => console.log("OK Pressed") }
                             ]
                         );
+                        return;
                     }
+
+                    if (!isDeduction && value.balance < coinincrease) {
+                        Alert.alert(
+                            "Almost there",
+                            `You need a few more Crew Coins first. Current balance: ${value.balance}`,
+                            [
+                                {
+                                    text: "Cancel",
+                                    onPress: () => console.log("Cancel Pressed"),
+                                    style: "cancel"
+                                },
+                                { text: "OK", onPress: () => console.log("OK Pressed") }
+                            ]
+                        );
+                        return;
+                    }
+
+                    fetch(apiUrl(`/crewuser/send/${userId}`), {
+                        method: "PUT",
+                        headers: {
+                            authorization: `bearer ${token}`,
+                            Accept: "application/json",
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            "coinincrease": coinincrease,
+                            "transactionType": isDeduction ? "deduction" : "reward",
+                            "balance": secondAmount,
+                            "balance2": amount,
+                            "history": {
+                                "date": new Date(),
+                                "action": isDeduction ? "Deducted" : "Received",
+                                "amount": coinincrease,
+                                "balance": amount,
+                                "comments": comment,
+                                "who": `from ${value.firstname} ${value.lastname}`
+                            },
+                            "history2": {
+                                "date": new Date(),
+                                "action": isDeduction ? "Deducted" : "Sent",
+                                "amount": coinincrease,
+                                "balance": secondAmount,
+                                "comments": comment,
+                                "who": isDeduction ? `from ${user.firstname} ${user.lastname}` : `to ${user.firstname} ${user.lastname}`
+                            },
+                            "userId": value._id,
+                        }),
+                    })
+
+                        .then(res => res.json())
+                        .then(res => {
+                            if (res.success) {
+                                if (!isDeduction) {
+                                    const message = `${value.firstname} ${value.lastname} sent you ${coin(coinincrease)}!`;
+                                    triggerPushNotificationHandler(user.pushToken, `Cha-Ching!`, message);
+                                }
+
+                                setData({ ...formData, [userId]: "", [userId + username]: 0 });
+                                reload();
+                                Alert.alert(
+                                    isDeduction ? "Deduction saved" : "Boom — sent!",
+                                    isDeduction
+                                        ? `Deducted ${coin(Math.abs(coinincrease))} from ${user.firstname + " " + user.lastname}.`
+                                        : `You sent ${coin(coinincrease)} to ${user.firstname + " " + user.lastname} 🙌`,
+                                    [
+                                        { text: "OK", onPress: () => console.log("OK Pressed") }
+                                    ]
+                                );
+                            } else {
+                                Alert.alert(
+                                    `${res?.message || 'Request failed'}`,
+                                    "Please check your internet connection and try again.",
+                                    [
+                                        { text: "OK", onPress: () => console.log("OK Pressed") }
+                                    ]
+                                )
+                            }
+                        })
+                        .catch(err => {
+                            Alert.alert(
+                                "Heads up",
+                                "Please log in again so we can keep going.",
+                                [
+                                    { text: "OK", onPress: () => console.log("OK Pressed") }
+                                ]
+                            )
+                            navigation.navigate("Login");
+                        }
+                        );
                 }
                 function startFunc(data) {
                     if (data == undefined) {
@@ -470,7 +473,7 @@ export default function SendScreen() {
                                         {user.firstname + " " + user.lastname}
                                     </Text>
                                     <HStack justifyContent="center">
-                                        <Counter key={user._id} start={startFunc(0)} count={startFunc(formData[user._id + user.username])} min={0} max={100} onChange={(e) => {
+                                        <Counter key={user._id} start={startFunc(0)} count={startFunc(formData[user._id + user.username])} min={value.admin ? -100 : 0} max={100} onChange={(e) => {
 
                                             setData({
                                                 ...formData,
@@ -569,7 +572,7 @@ function CardBalance() {
             <VStack borderColor="gray.300" borderWidth="1" bg='amber.300' px="3" py="2" mb="2" alignItems='center'>
                 <Center>
                     <HStack alignItems="center" space={1}>
-                        <Text style={styles.balanceLabel}>COIN BALANCE:</Text>
+                        <Text style={styles.balanceLabel}>Coin Balance:</Text>
                         <Text style={styles.balanceValue}>{superUser(value, value.balance)}</Text>
                     </HStack>
                 </Center>
@@ -604,22 +607,29 @@ const styles = StyleSheet.create({
         marginLeft: -30,
     },
     balanceLabel: {
-        color: '#111111',
-        fontSize: 38,
+        color: '#282828',
+        fontSize: 40,
         fontWeight: '900',
-        letterSpacing: -1.2,
-        lineHeight: 34,
-        fontFamily: Platform.OS === 'android' ? 'sans-serif-condensed' : 'System',
+        lineHeight: 40,
+        includeFontPadding: false,
+        textAlignVertical: 'center',
+        marginTop: 0,
+        marginBottom: -4,
+        fontFamily: Platform.OS === 'android' ? 'sans-serif-condensed' : 'Bebas Neue',
         textTransform: 'uppercase',
         transform: [{ scaleX: 0.9 }],
     },
     balanceValue: {
-        color: '#111111',
-        fontSize: 38,
+        color: '#282828',
+        fontSize: 40,
         fontWeight: '900',
-        lineHeight: 38,
+        lineHeight: 40,
+        includeFontPadding: false,
+        textAlignVertical: 'center',
+        marginTop: 0,
         marginLeft: -8,
-        fontFamily: Platform.OS === 'android' ? 'sans-serif-condensed' : 'System',
+        marginBottom: -4,
+        fontFamily: Platform.OS === 'android' ? 'sans-serif-condensed' : 'Bebas Neue',
     },
     coin: {
         width: 200,
